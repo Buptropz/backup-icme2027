@@ -1,0 +1,1 @@
+{"dataset": "eurosat", "split": "train", "n": 13500, "n_classes": 10, "classnames": ["Annual Crop Land", "Forest", "Herbaceous Vegetation Land", "Highway or Road", "Industrial Buildings", "Pasture Land", "Permanent Crop Land", "Residential Buildings", "River", "Sea or Lake"], "protocol": "coop_split_zhou", "labels_md5": "a3f639279b987fc42a5a33844cc8f171"}

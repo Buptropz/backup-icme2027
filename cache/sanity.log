@@ -1,0 +1,10 @@
+Namespace(draws=64, histories=16, datasets=['dtd'], nets=['ViT-B-16'], groups=['feats'], heads=['visual', 'blend', 'ridge', 'gda', 'tip'], ks=[4], device='cuda', out=PosixPath('cache/sanity'))
+feats--dtd--ViT-B-16--4-- 1.33 s 1 s total
+rows 320 cells 5
+                 old    full   gain   loss  redraw  lower  slack  drop25  neg25  rand25  below25  dualbelow25  below50
+group head                                                                                                            
+feats blend   58.108  61.876  3.769  4.253   7.625  3.922  0.332   0.407  2.931   4.521    1.169        1.078    2.660
+      gda     59.093  66.821  7.728  4.041   7.942  3.485  0.557   1.560  2.016   4.919    2.079        1.899    4.096
+      ridge   59.500  64.744  5.244  3.969   7.734  3.575  0.394   0.372  2.943   4.150    0.789        0.654    2.210
+      tip     45.018  46.907  1.888  0.362   0.622  0.018  0.345   0.449  0.275   0.329   -0.220       -0.529   -0.054
+      visual  53.418  59.047  5.630  4.844   8.990  4.372  0.472   0.446  3.199   5.147    1.356        1.169    3.201

@@ -1,0 +1,10 @@
+test_all_small_panels (__main__.Checks) ... ok
+test_bits (__main__.Checks) ... ok
+test_covariance (__main__.Checks) ... ok
+test_fits (__main__.Checks) ... ok
+test_split (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.087s
+
+OK

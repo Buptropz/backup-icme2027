@@ -1,0 +1,2861 @@
+{
+ "repo": "https://huggingface.co/datasets/Liangzhi-Li/clipbench-blending",
+ "note": "sha256 is the Hugging Face LFS content hash and is what a downloaded file must match. Small files are stored as ordinary git blobs and carry no sha256; git_oid (the git blob id) is present for every entry and covers those. Regenerate with code/manifest_from_hub.py after any upload.",
+ "n_entries": 405,
+ "total_bytes": 34923888369,
+ "groups": {
+  "feats": {
+   "files": 190,
+   "bytes": 7927979678
+  },
+  "feats_coop": {
+   "files": 150,
+   "bytes": 2849017937
+  },
+  "results": {
+   "files": 15,
+   "bytes": 82252618
+  },
+  "supaug": {
+   "files": 50,
+   "bytes": 24064638136
+  }
+ },
+ "entries": [
+  {
+   "group": "feats",
+   "file": "aircraft__test.labels.npy",
+   "size": 26792,
+   "sha256": "ea7b12fe074ce61ca7bf90d742c1bf24da157c0e2b41565f68f98b65bce6a249",
+   "git_oid": "4a1c560b797888b7a1e832781d33be3632b504a3"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test.meta.json",
+   "size": 1305,
+   "sha256": null,
+   "git_oid": "637f0e570f1b77d95ae986b2ac7597a87abd085e"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__DINOv2-B-14.feat.npy",
+   "size": 10239104,
+   "sha256": "16cd36026885329cfbf6f6ea5df0877f7348ac8de5a00f714f8ada5f43632295",
+   "git_oid": "1a965d0a828abf63fe044ffd7a343aa7075b40c4"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__DINOv3-B-16.feat.npy",
+   "size": 10239104,
+   "sha256": "d9a37e6ee36b84ef0e65d5f09a586b301d15549cc38fa214ae6678b7b8f1ca99",
+   "git_oid": "e1164047d69eccabce1dfafcf8a51076edcd6e30"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__RN50.feat.npy",
+   "size": 13652096,
+   "sha256": "2d5f2a497df6371289ae946fe7c5b617c432364b760e834c2244381f7e67305b",
+   "git_oid": "24f58e383d9f778d02f507de35581dca959548c7"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__SigLIP-B-16.feat.npy",
+   "size": 10239104,
+   "sha256": "1e977ed4e91d9d3641629a05b7da04ba991b203aefb3c70c5e3136c11f7646c9",
+   "git_oid": "c8312d3b7c62a2f8d35a02f854a5a9dcc607c33d"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__SigLIP2-B-16.feat.npy",
+   "size": 10239104,
+   "sha256": "64bf02dda374bbd852ca09e65af264132a9edb1300ab6b4e442b242071e413d5",
+   "git_oid": "813255afc31ec23520301edc048039e31f059993"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__ViT-B-16.feat.npy",
+   "size": 6826112,
+   "sha256": "f1e4c875dd597c26538faa0783622d7618e75c587c1cd447a09caa5a2a16faeb",
+   "git_oid": "3f483166d3a689dbe0a848392ee4742ca0818e4d"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__ViT-B-32.feat.npy",
+   "size": 6826112,
+   "sha256": "61489407230507c98d9cb852a669dae6c46f442b02fd51e90503af557b4c66ad",
+   "git_oid": "1a210e0ac1e065b9c3413e4be6d32bdc1022bee0"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__test__ViT-L-14.feat.npy",
+   "size": 10239104,
+   "sha256": "ef21990583440abd1cbe90a005ee23c126ac0876cb6161cf6c4b74b4435fa791",
+   "git_oid": "830a798af1c32abee985170748ecb6887ba4f0c0"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__text.npz",
+   "size": 6661948,
+   "sha256": "5ea7f0cdbd4991b6042b27b7634089fef8575639db54677cb46aaf8ad06cee28",
+   "git_oid": "e9950d32637677371a6cf88e7b2d900a54373e06"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train.labels.npy",
+   "size": 26800,
+   "sha256": "843a0db450753c3fb30e0878a5acc302cf8e610560416e9a8940916c3bf03af3",
+   "git_oid": "71692979468c12483dc72a67bd756be447ff6110"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train.meta.json",
+   "size": 1306,
+   "sha256": null,
+   "git_oid": "a91cf7e0ccf0aaac1c82a109d8f3d311e41071ba"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__DINOv2-B-14.feat.npy",
+   "size": 10242176,
+   "sha256": "72869fa96831357c30027995eb6911af242823d0f8374dfa4fa487bd9dffdfc8",
+   "git_oid": "7d327ce9c8b98581a7b5f0a661e91e9ad054f9a3"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__DINOv3-B-16.feat.npy",
+   "size": 10242176,
+   "sha256": "bb541fc4c1a7da109efe83a7a4369749657ff7e665e1e1a0c3845c5485196623",
+   "git_oid": "1b2b881a0fb1999c42624f9d130a4a616be90316"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__RN50.feat.npy",
+   "size": 13656192,
+   "sha256": "43b0882e740ca26c7093cfc850c383e865829a573f44d5204c2f54b937f4fdda",
+   "git_oid": "bdcc2507cf8e29248433f84d68a0fbf05bf455fc"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__SigLIP-B-16.feat.npy",
+   "size": 10242176,
+   "sha256": "088fab52cbe905a8ec519497ad8774d57a345adeea636238191092100350c3e5",
+   "git_oid": "bfebe7fa7d563bda1ab8648569dcac1230c7e320"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__SigLIP2-B-16.feat.npy",
+   "size": 10242176,
+   "sha256": "76d95ed18ce15a277a63026a5dc452fc02306143853263efba892805df9750b1",
+   "git_oid": "adf3f641c73013ca505a9380d43ad8f1d6588340"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__ViT-B-16.feat.npy",
+   "size": 6828160,
+   "sha256": "5c3fd985c7cb551763f5e8e8bf3bfe9d57dd4f95c0ff8b524ec50047d99a2bf0",
+   "git_oid": "6ec3fbb53b00691cc541c2a730b90f5862a3062e"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__ViT-B-32.feat.npy",
+   "size": 6828160,
+   "sha256": "a84d819860556aef978ec21923d5894f935ee6e0c4627b993b0391daf5e2b7d1",
+   "git_oid": "f55c88d2cb609dc39e12b7ccde1098c58c278a97"
+  },
+  {
+   "group": "feats",
+   "file": "aircraft__train__ViT-L-14.feat.npy",
+   "size": 10242176,
+   "sha256": "b25f28ae24417cd7bd6a6ace4b88864a6b77cc52349766829d3e0f58227e4537",
+   "git_oid": "2be4a2930708c1a29cb2d23471d2b6a773cdfa7b"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test.labels.npy",
+   "size": 48808,
+   "sha256": "6a7eeb0157afa54de6f907edc4842631e5d51596e1a0755bd61cceb5f508744f",
+   "git_oid": "9c988953f2cc78db51d5870b9c457df3e488664a"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test.meta.json",
+   "size": 1438,
+   "sha256": null,
+   "git_oid": "3788b8fb3d64ec3e66b3f507e99c60376010dd12"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__DINOv2-B-14.feat.npy",
+   "size": 18693248,
+   "sha256": "47d95245044c2a1d27c025b17078365c3771dca42cf1be55798582b0e1256837",
+   "git_oid": "17aec29f306d869e65416a67e699158b9d06ca34"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__DINOv3-B-16.feat.npy",
+   "size": 18693248,
+   "sha256": "d1ce71f27e170ee9f4d1db8d7f985341aa60e35190ab36f1b2cb80db725674b1",
+   "git_oid": "19627c0c9b7df63ed365f7cb0004db907a4563ce"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__RN50.feat.npy",
+   "size": 24924288,
+   "sha256": "89ba4780f9506f9da6e09ea2d31ca62cd3b95980a510c19095a30ba346f933d1",
+   "git_oid": "21ac85951f41121165354a8db3bce94b2a765853"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__SigLIP-B-16.feat.npy",
+   "size": 18693248,
+   "sha256": "905141317c674fecc553c6c783829a9449742af573c80a60cb25fe85105b5b16",
+   "git_oid": "a5e4e1cbcc987cf0e87ced08adbd98a764cab489"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__SigLIP2-B-16.feat.npy",
+   "size": 18693248,
+   "sha256": "3ebaaa26b9a6be6d64888308e89f9b7f3372ae99b19718e86edfb6db28a6f87d",
+   "git_oid": "300d3e86fc996cb89998fe250368b59b4c263a1d"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__ViT-B-16.feat.npy",
+   "size": 12462208,
+   "sha256": "27038bc521470c82476ed5f00ac630f56635ad838adc1d1dd71e0c1efa066242",
+   "git_oid": "e6363b231a998611d6f0345fef3ab458210d6395"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__ViT-B-32.feat.npy",
+   "size": 12462208,
+   "sha256": "da0a59283ab6e7aaeef6ddb75af29cd1917bb05339b3be021c71e22c5dd80b42",
+   "git_oid": "d59986c6d1b564846e703a050efb39d523851e39"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__test__ViT-L-14.feat.npy",
+   "size": 18693248,
+   "sha256": "624bb32ac6b5bb14397a81a4662526661f4147809eff581a21f234934ae6d4ab",
+   "git_oid": "6133821318f5d49f5e738ccf09711bbffbba09b3"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__text.npz",
+   "size": 6795068,
+   "sha256": "2ae918310bbe2a887600daf69e4c02614b2390d16b6e2ea62a8bd7dbbeb6c1ba",
+   "git_oid": "abc1ca51a51273036cfdb5565e1b4bc0b5ba514a"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train.labels.npy",
+   "size": 22152,
+   "sha256": "3ba662a41df88753d849ae422bca0049cc18b88dfd7f3cd03a11e7f2f5e1d79c",
+   "git_oid": "9fdb2eab0d1c423912e457c44849524e5f3dd9c2"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train.meta.json",
+   "size": 1439,
+   "sha256": null,
+   "git_oid": "c80b661ef1bf89a001daba000fbcd835c7695893"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__DINOv2-B-14.feat.npy",
+   "size": 8457344,
+   "sha256": "8f1fb4df62cc460fbbff4de42fee86674b3ed1a6d441092ce36b50c6bc0f7a5b",
+   "git_oid": "46b9ca77c55d3795ee78b58eded8ae08ade08979"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__DINOv3-B-16.feat.npy",
+   "size": 8457344,
+   "sha256": "2f35d9fa0d1c014b4761d35172921ecf9ed6baf21825209dd4231b1bafed683d",
+   "git_oid": "472253bbc7ce21a771d7bc455f33d7d5a3ba1e77"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__RN50.feat.npy",
+   "size": 11276416,
+   "sha256": "7e5ed19ec9c51a33518e9980e01eb3929b101cbaac6b4c75743b3f20274e86cf",
+   "git_oid": "7afb061d4033b07172c53a9bca22c53ab4a11e90"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__SigLIP-B-16.feat.npy",
+   "size": 8457344,
+   "sha256": "1552fc9f323a5fe7a254300b1778449b1de1f86dbf53ec300c01dff4a5b52af0",
+   "git_oid": "94b667b0b4d94d63c67b0471bde5ee714b2d9df8"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__SigLIP2-B-16.feat.npy",
+   "size": 8457344,
+   "sha256": "956f8e5f3d3e34070bdfc0efa62658dc59a53c297eaa55930116a2e6af8711ff",
+   "git_oid": "ef5d7a10dba4093e6837118e2e5924d0cd018677"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__ViT-B-16.feat.npy",
+   "size": 5638272,
+   "sha256": "108ac087d49159addb6e35583d4d0b91d592cbdfa61b53e79f28f1191d860447",
+   "git_oid": "08880cf3ffdd21e4bec410a042fd32531c40580f"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__ViT-B-32.feat.npy",
+   "size": 5638272,
+   "sha256": "74b305281b31958bb685bcb6e92fb6756b4ac0e384e67d66252aa00fb6f6af9c",
+   "git_oid": "155b9b6052d535eace8e4e51f8ea112af9700a6a"
+  },
+  {
+   "group": "feats",
+   "file": "caltech101__train__ViT-L-14.feat.npy",
+   "size": 8457344,
+   "sha256": "0f841493dcd5338739721b365f20b49c27e13b083cbc46502ed8cea83c3389f0",
+   "git_oid": "0bf25330efb6a41e789fc19c9658601779baa4d7"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test.labels.npy",
+   "size": 64456,
+   "sha256": "6879c685ad73f1e10b16b5e1a896e5064cbb43b1c5a25e274df1f47e47941ae7",
+   "git_oid": "7048c8d7528e9ffee2be7087d6a9c35d65304f44"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test.meta.json",
+   "size": 6197,
+   "sha256": null,
+   "git_oid": "c9bce7384afad2e56e948355de4b3d1cdc1d91bf"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__DINOv2-B-14.feat.npy",
+   "size": 24702080,
+   "sha256": "6799a2636ab47527135f9ee04d96b84e57ba840c5351814bbb5eaa747d1f1e1a",
+   "git_oid": "eec16d9f64272afa457280f3273dce87109d71a8"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__DINOv3-B-16.feat.npy",
+   "size": 24702080,
+   "sha256": "f2c1085e0abcba15ba358566d00d8e0a618616a8936072a2588be4d03d444a23",
+   "git_oid": "8568d2786fc650ea596cc34aefb36d21bc4cc3a6"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__RN50.feat.npy",
+   "size": 32936064,
+   "sha256": "bf6f665b1401cd308833d751e2bcb4f1f3063af50ec3d80f2a3b5f043c0f75da",
+   "git_oid": "2242480b0c5435164c4a6d98208037ae246fd6d2"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__SigLIP-B-16.feat.npy",
+   "size": 24702080,
+   "sha256": "70099a827bd43eb9555315d4b784142e28f4388675796e5925d97e3c37198ec4",
+   "git_oid": "6868ff05bad164f67d0b5bd30d21062ffc4d75ce"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__SigLIP2-B-16.feat.npy",
+   "size": 24702080,
+   "sha256": "802bb4fa427ceb8dd9b337380409316bcc16e2b649fe6cdbd9acbcb484903769",
+   "git_oid": "fbac99fbf757faebeaa668dbf47763b3e2e77603"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__ViT-B-16.feat.npy",
+   "size": 16468096,
+   "sha256": "0e00907c4b773adb3da5347754de67a6a7e0624ef202ee7070fb1d202243cc58",
+   "git_oid": "c92b1264f22820518e1d6999219f519a8d71a973"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__ViT-B-32.feat.npy",
+   "size": 16468096,
+   "sha256": "66a29ca672958b89bdedce44cc6dfb9203bfaf79989369ec273ece7ac9563b39",
+   "git_oid": "66f145b7d06bc564056311ea9e4d7f3561df3397"
+  },
+  {
+   "group": "feats",
+   "file": "cars__test__ViT-L-14.feat.npy",
+   "size": 24702080,
+   "sha256": "8cee9ecc6ba66b011c8822ecbf5f958e7b577d3f017681d58f9777c94140690e",
+   "git_oid": "f21670b40ba3502c2e8d42edf35b9ce5bd504971"
+  },
+  {
+   "group": "feats",
+   "file": "cars__text.npz",
+   "size": 13051708,
+   "sha256": "e876b012b58ce23bfa2e9bf3b3c5579416bd2666f3abf4f52d117e6f4eb604a6",
+   "git_oid": "4745cdc92b48c1129244844702daf0fb7c51baf3"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train.labels.npy",
+   "size": 65280,
+   "sha256": "6c477b37c1ac6b48420b50e170469b38188923bbb849b676af5c7fbd9aa0a2b5",
+   "git_oid": "70b48e485c0b520778d89255f5ffccb3eba08234"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train.meta.json",
+   "size": 6198,
+   "sha256": null,
+   "git_oid": "5e9ec0936cf18ea525a8f17e70e08f53f69cce8b"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__DINOv2-B-14.feat.npy",
+   "size": 25018496,
+   "sha256": "1b13bddc1613a18e3493c10cad20b1a7d1f20f2ef0bb391e5fe48df341b0290d",
+   "git_oid": "69ada88871f180a67ce8cbe47156d012bbcc7736"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__DINOv3-B-16.feat.npy",
+   "size": 25018496,
+   "sha256": "141b941ce659cb416c8bf8bc255c9cecd987d3df7fc4f97f86a5676398bf8412",
+   "git_oid": "d6ac7032aeefa1a89dd812af8340bd65577c05a3"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__RN50.feat.npy",
+   "size": 33357952,
+   "sha256": "942ffe0fca4ec914256885cb6039fbc687cbeec46f918605b57be93f036204b1",
+   "git_oid": "c40b50553802202fe8fa9a14b49684eaa4107b01"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__SigLIP-B-16.feat.npy",
+   "size": 25018496,
+   "sha256": "763a462704f34560a3998d4e394a89f41d33f4305ed49b869694acf912c1f9fc",
+   "git_oid": "2ece760bffc0131f6aa55d7f55c58417ad5bf904"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__SigLIP2-B-16.feat.npy",
+   "size": 25018496,
+   "sha256": "01baf756d24fa36dec771f54d9d044295f53684529871bd452b34a00820f506e",
+   "git_oid": "dbb05beb190bf39734530542c3f23fb8bd95b298"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__ViT-B-16.feat.npy",
+   "size": 16679040,
+   "sha256": "6a160118a3611d6d5165dd10fcd2c2b7cb9a2ca2ef38eed5663228ea1de6a46e",
+   "git_oid": "e3ec12decdd91dc17516691a763fb64720130712"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__ViT-B-32.feat.npy",
+   "size": 16679040,
+   "sha256": "eaddb5e89200974bca21970fe4b5d06f61af7987fe3866f5fc7a8e1227dfb0cf",
+   "git_oid": "442ed967f3314a116d37244fbbc9d7c5eda85a89"
+  },
+  {
+   "group": "feats",
+   "file": "cars__train__ViT-L-14.feat.npy",
+   "size": 25018496,
+   "sha256": "6e399706b38b0b654035627d15d486e63733b9545c0f19ea09844027e2d00a3f",
+   "git_oid": "5af7a4ec3f8b08d4da6e2932a96d8fa167a35800"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test.labels.npy",
+   "size": 15168,
+   "sha256": "821f082766f745df99a0f01bb265a85691fbcc9d8b194649f68cb499d7ae5245",
+   "git_oid": "e12e41aaf7ace534e7e73a6c15c364779525f4f3"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test.meta.json",
+   "size": 688,
+   "sha256": null,
+   "git_oid": "feadaef54103bfc0f9a4e195a359cb0be05e5728"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__DINOv2-B-14.feat.npy",
+   "size": 5775488,
+   "sha256": "52e3b165c7dd66a5d72cf30068c4257ae83a38e2ea22efe090badcce433710c6",
+   "git_oid": "1d0849ed9b6cfc253cce12b47ec01d3b658b7d87"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__DINOv3-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "7398038b850f64da5b3d5b2ac4a334ecadcb5517776346fd8fb224d3230a68e7",
+   "git_oid": "2b15ca6abc1604dc90cfe566820c158826933886"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__RN50.feat.npy",
+   "size": 7700608,
+   "sha256": "063b127f29af34efdf5abf3be609a4d19d6bab2974cc9c655ac68fabd6de2a53",
+   "git_oid": "0fba5bb8f234af53098907e3939a3ebfffbb0fb4"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__SigLIP-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "3ad9fb3293235a7ea7433cd4866964d4324f246dd94556ab16ae8d0fa81f477c",
+   "git_oid": "2e2f51714f056ae1f1cb4de1a9505d09fcd6f6f2"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__SigLIP2-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "1fdf84f4636dd0ae2f6c4f1d17b32a73d2784c75a49e34a9e5d36ee6e607be1e",
+   "git_oid": "5cdb7198701ac42c6f01da5c56d98c1f8ce5676c"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__ViT-B-16.feat.npy",
+   "size": 3850368,
+   "sha256": "24d58bf59e9ade118065e88e7d12c2bf63f28492c78c3fd84c3edf31e9041532",
+   "git_oid": "f93b486f3c1740b17e2fef8b351e0ed2ab62fc11"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__ViT-B-32.feat.npy",
+   "size": 3850368,
+   "sha256": "4682b3989d4d2dc1c882369193f13c0014f4b2f25424b2acbe03bb326d7330b0",
+   "git_oid": "3499d68f502ca359d1cfdd5014eda0aa5001ee6f"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__test__ViT-L-14.feat.npy",
+   "size": 5775488,
+   "sha256": "ff3fa825389261c6e5161e8b86a4f2988ba3a1d5da5d85e4416fa8c815d231b1",
+   "git_oid": "85aa59634b855c2a34e09efd05936963f7250885"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__text.npz",
+   "size": 3134268,
+   "sha256": "04ced0fed512285649cf286b7546bc0e9aa3dbd10f05b5ae716ab004ad45659e",
+   "git_oid": "613b314ddd6ba4126bf9847f6fb3c36e6112d8db"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train.labels.npy",
+   "size": 15168,
+   "sha256": "2e34700c0528da8bcd0300214cf8733735001512ad876c95c34b24842ce7403c",
+   "git_oid": "26562771c16ae5a31aaae722a38c0a4a2a91ea02"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train.meta.json",
+   "size": 689,
+   "sha256": null,
+   "git_oid": "90c8b33c1e54a5009ed80627f616e952f2578b12"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__DINOv2-B-14.feat.npy",
+   "size": 5775488,
+   "sha256": "d008c834d445ec6cb18c823056b6f80dc0a68ff4482d36d716341c570ba49ff5",
+   "git_oid": "bd0d01690900d6495137904696e86d22b7565b41"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__DINOv3-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "5dfcbadd8a9edba3b3f1d1015c7779bc081c0577159208645e0d74f6a00b6922",
+   "git_oid": "76bd6464285e6c7f4f8de21f80d59a2b3629612f"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__RN50.feat.npy",
+   "size": 7700608,
+   "sha256": "9ddb2be71c580561bf91da74a9d8114944c6df4e34e5ac4c1feb96ca2be044be",
+   "git_oid": "cb998a6418f82ab6935f741bcd07d641a400abc1"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__SigLIP-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "82cb5c4b790db6e00110914bb826d184cd99dd346514c0ce0ef24e8a630c90eb",
+   "git_oid": "68b45ddc3719f210c6b2fb85e414129be00cbef9"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__SigLIP2-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "6f1d552ec211f43d6d8cc66d54fd48c52068196009774041eeb5a346c910b281",
+   "git_oid": "595331910168508aa270ba565b78be5c292bb391"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__ViT-B-16.feat.npy",
+   "size": 3850368,
+   "sha256": "aea8d14612b21c7b6612787a3254599ea956ec90ea19262e2b6a79a1c54f973a",
+   "git_oid": "21dc584391903572bee51d59e073014070773169"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__ViT-B-32.feat.npy",
+   "size": 3850368,
+   "sha256": "1a98b10f2238e82f360f07b977ce868428920f0919bbf5a6d73bbfb25dfc4cc3",
+   "git_oid": "cb0c405460ac3c25c91ef4cfb4f8bd270f55f561"
+  },
+  {
+   "group": "feats",
+   "file": "dtd__train__ViT-L-14.feat.npy",
+   "size": 5775488,
+   "sha256": "2181b65b5f7c613a95b65c38dd2a36d817893c68b1e07480228d92734ae87c91",
+   "git_oid": "f9ccc7729fa90093d05ef593d86707ee4943fb03"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test.labels.npy",
+   "size": 43328,
+   "sha256": "a3f71dd3288052ee1249ff53f73a1794746414e076bc47e6a4156ffc1ad39446",
+   "git_oid": "1c30e3f1618520c7c236feff4bd30f0e689e9678"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test.meta.json",
+   "size": 391,
+   "sha256": null,
+   "git_oid": "028a6fe475a222047d5a8558420c7dbb2830971a"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__DINOv2-B-14.feat.npy",
+   "size": 16588928,
+   "sha256": "8caf6402a6e3759c87d8152965ab978cad35ae24a5aecafd1e7733dd0b9b11a6",
+   "git_oid": "884d8de1e95635fb8f2cada507277aabdb73042a"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__DINOv3-B-16.feat.npy",
+   "size": 16588928,
+   "sha256": "4d6879005a7328fed026d871b543e63e0c5ff36bed836a7ab34dc20220a48052",
+   "git_oid": "d6c42b08621f758a3f22951db476f1155f07b62e"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__RN50.feat.npy",
+   "size": 22118528,
+   "sha256": "ffb3c00792e784e6a3f8013aa31e4c4561f34efc659211c443dc8aa122d9fc0f",
+   "git_oid": "a8076871f16716527bea0cdefb0e84764150e0ed"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__SigLIP-B-16.feat.npy",
+   "size": 16588928,
+   "sha256": "b3687cbc51d90020f71f26677a4395afb2b1b2f90130a74a8c44d7d4383234a0",
+   "git_oid": "3150f45fd0c0e107f42e1929edba6dcbbac2dc47"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__SigLIP2-B-16.feat.npy",
+   "size": 16588928,
+   "sha256": "4d60b63b90d0e7ae95449e0275245ad37295d8c5fbd0adc1bbf2bdb1616c348d",
+   "git_oid": "813c2f862345d1daa813e6513c3dedaff13ad516"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__ViT-B-16.feat.npy",
+   "size": 11059328,
+   "sha256": "70180a93ad2ebc4f8ca911b8a841d607ed86a23243fa760760eecf539adbc1ce",
+   "git_oid": "ae143e4027ff7d2b56ba068d11f1537a6b6ae37a"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__ViT-B-32.feat.npy",
+   "size": 11059328,
+   "sha256": "3a78f063b7e40a28fd22095e44f371cf7b4d56207110647bb6804030bbb59855",
+   "git_oid": "7254edd108d40b0d8027a16fa8908c859ce87b35"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__test__ViT-L-14.feat.npy",
+   "size": 16588928,
+   "sha256": "02d3d670dd33be2950f9545f1cfaa9ba458ffea329c9866f0320357062191096",
+   "git_oid": "531e73c325b1c7c411112a97494b4b192dc15b3a"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__text.npz",
+   "size": 671548,
+   "sha256": "e40a745cbcc21551a9c1eeba34049ff2fa6d31bbde2d20ff50c1fbffde96f8ec",
+   "git_oid": "69dcd4babdda3887346936485542c376777ad1b0"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train.labels.npy",
+   "size": 129728,
+   "sha256": "cb8bde2a93c6d8101c23e1caca5993f38c79040c3111d32f57d1901b73f34248",
+   "git_oid": "1889700fd723b4dc26f2a976aa5171d36a2f3caa"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train.meta.json",
+   "size": 393,
+   "sha256": null,
+   "git_oid": "6a7bf6cdec702559b8f5685cca8570de02ad2ac2"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__DINOv2-B-14.feat.npy",
+   "size": 49766528,
+   "sha256": "c2b62cbb3bbc455ab5275161ba986e487f7a57ffb79b2c10709121e1044bc917",
+   "git_oid": "a498b61d02be33624265c1f139a13767e991997b"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__DINOv3-B-16.feat.npy",
+   "size": 49766528,
+   "sha256": "e9f9d07696361c29a8d36dd5a994a2b22d949fa07d9ae691d0446c75f08f8d01",
+   "git_oid": "3a9378cf82d0cf81946cdc941b1943a866978d2d"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__RN50.feat.npy",
+   "size": 66355328,
+   "sha256": "c4a64fd5b3b0f0a54f83b70c6d271cfc6a90b77800f7bf8ab04fa386c06584ef",
+   "git_oid": "db9dec65d9e368e39254e2cd96056611419130d6"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__SigLIP-B-16.feat.npy",
+   "size": 49766528,
+   "sha256": "15180bb02c11d8ce8c6114495610fb0d29e78c5b74b96c93fafeb85d015a75e2",
+   "git_oid": "a29a5eb4da809e4ff23b069557b72d9f43a76a59"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__SigLIP2-B-16.feat.npy",
+   "size": 49766528,
+   "sha256": "1e0e9fc43327ae31c4ffe7823386463c49078e63a3c49f8cd08711ecfb3a796d",
+   "git_oid": "27c489971d143b515c11c5511c623cba55a4a988"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__ViT-B-16.feat.npy",
+   "size": 33177728,
+   "sha256": "e7ffda751f1dcf5119d04734e3802e3b656adbccd20f2b4ed76f77987d6c4afb",
+   "git_oid": "767d1419aaa83d61c34f8844d0f2fd8edfee9abf"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__ViT-B-32.feat.npy",
+   "size": 33177728,
+   "sha256": "e9672abcf4357057959fc063329f22d3454fa6f4802bf3b5714c08b47ce4bb08",
+   "git_oid": "4aac842b83f4a0ca1497e525e82c4c0826fc4867"
+  },
+  {
+   "group": "feats",
+   "file": "eurosat__train__ViT-L-14.feat.npy",
+   "size": 49766528,
+   "sha256": "87be3e5ee4aaa52aa6efb137fd2b04ec02d832c3b23549abfe473f1b11352c21",
+   "git_oid": "2536dfacdab89f72decf4255ba33045b2100c10e"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test.labels.npy",
+   "size": 49320,
+   "sha256": "c17c24790c24468f43857ec611ea7d140cdee87582e34c0a92b67dc239150665",
+   "git_oid": "81f07252f31f869e234f5725e9569fed005ba4f1"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test.meta.json",
+   "size": 1765,
+   "sha256": null,
+   "git_oid": "b75f22dc0f22b4a4a748623ca7c7a207f3c85be1"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__DINOv2-B-14.feat.npy",
+   "size": 18889856,
+   "sha256": "7609e0ef78278855b7b6bf64ae6a43e715bcc1b75f66e4bff24f27d556967d4a",
+   "git_oid": "cfdd51412449adafdbfc14b50bb78ba08d61fe6f"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__DINOv3-B-16.feat.npy",
+   "size": 18889856,
+   "sha256": "0f0f090f488a4febbc6861657b87e83d84944bf9d42f67be2f46505402f7f138",
+   "git_oid": "0f7acb3fb724b4d81bc1e043072df5f646868505"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__RN50.feat.npy",
+   "size": 25186432,
+   "sha256": "2a46afe4fea7f225c64175fd8033ff203cf78077e4ac3ff5a3e509266f3135cc",
+   "git_oid": "1136482722b1a751d499b55bf03f5ac69fa19a3e"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__SigLIP-B-16.feat.npy",
+   "size": 18889856,
+   "sha256": "0e2fa4b5e421c50fb15ff69cd04cda0e66e9fac95558464086d138827c810237",
+   "git_oid": "ce8a674317a1f95771e355816bb93b36e6f9bed3"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__SigLIP2-B-16.feat.npy",
+   "size": 18889856,
+   "sha256": "29d4d4ab0115b1667d4692f83224dbe7e31147d0f23bdb06827b24c948d994ee",
+   "git_oid": "bfaea9c38d2c9c322bd1b516d471474bf9c3ddfd"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__ViT-B-16.feat.npy",
+   "size": 12593280,
+   "sha256": "fc7d95cdbc2281a060e736a7b47a6e8867bce93d3ccafdc5aebf62004ec3cbd5",
+   "git_oid": "0f7a0e3a706b802863a40ed37b29f819a54b4c46"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__ViT-B-32.feat.npy",
+   "size": 12593280,
+   "sha256": "2628cc19cc3ab24d8dee812ef1dd6e5459c61b31e8fcab31c956f8ef60af0b88",
+   "git_oid": "1d689f324da1fa32d5e38ebaf81259fa445c431f"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__test__ViT-L-14.feat.npy",
+   "size": 18889856,
+   "sha256": "79824b08b397ec5a9158154ab7246eea58d725c87b74f5686c8e308dc482cb42",
+   "git_oid": "28726c7cbb072d282b3e29eb424d55130dfc2067"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__text.npz",
+   "size": 6795068,
+   "sha256": "c0768c2398190d437a25b73af5335cd0942164fe1b0c77fdb15a658c0b06fd42",
+   "git_oid": "48c5ff802ae21da7376c34fc6a036ce71c52f069"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train.labels.npy",
+   "size": 8288,
+   "sha256": "33829cea3e260d77d98372494de017023f175f4d7a677628743c00955afc5f62",
+   "git_oid": "7125dd161cf4e16611b303148ae37a9f82faf12f"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train.meta.json",
+   "size": 1766,
+   "sha256": null,
+   "git_oid": "4bc5d5e63cbeddd3817c402c0db416632cd6d141"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__DINOv2-B-14.feat.npy",
+   "size": 3133568,
+   "sha256": "b68fcf4ce9bece8de6b3dbf4ad4c4db37bac6428fa4189eb58b7dd86bb7a2271",
+   "git_oid": "09213956bb763b467429a1871f79251a56ab46fc"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__DINOv3-B-16.feat.npy",
+   "size": 3133568,
+   "sha256": "3f592acbca6a742ba0e7a74b47ee3a42e4bb65578282ded34c0892c3919ff767",
+   "git_oid": "e91ac9603683f3c80b3f57127c7fc0ea2b296dd6"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__RN50.feat.npy",
+   "size": 4178048,
+   "sha256": "5f69a7ff162da4cc6c077acedd657f42ebfb58d9a8ed7fc0acf10514d53b9f80",
+   "git_oid": "17d539fbcdcab046b6cc1940a0028bdece40793c"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__SigLIP-B-16.feat.npy",
+   "size": 3133568,
+   "sha256": "b62ef7809a3860a712e85baacc8de3d5fc37b7c44b540a0d7ffdaa5e4f2b6bcd",
+   "git_oid": "b10181d29fb448989c0ba01a885b93f7accb0e80"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__SigLIP2-B-16.feat.npy",
+   "size": 3133568,
+   "sha256": "5875388260ef882dc5ed8e0727ee01b98c24d2b4471474dace9876801540b4d3",
+   "git_oid": "3d03933ace74a153f1970d2d8b7089f9e9d4b581"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__ViT-B-16.feat.npy",
+   "size": 2089088,
+   "sha256": "9b9785b66b393d72c0cac3a0e8429affd97b035e1c37267118bad57f15f53c99",
+   "git_oid": "183576baad388544e76dd6a1e92e149840783a23"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__ViT-B-32.feat.npy",
+   "size": 2089088,
+   "sha256": "dcf30b21d67da8a2c964039aafec3de5942cc355c300973a35d4b792efcfcee7",
+   "git_oid": "c9850f49d68acfbc57b672406b625503c845b047"
+  },
+  {
+   "group": "feats",
+   "file": "flowers__train__ViT-L-14.feat.npy",
+   "size": 3133568,
+   "sha256": "60aa4aa08cae070c13e8940dbc12df14270a666131ea1f1c8a4d1084db68823d",
+   "git_oid": "ef9a402b5bf5d20b0ef0d18fe4eb702b77c295b8"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test.labels.npy",
+   "size": 202128,
+   "sha256": "3e048013dde04271231fdea10ce7d04a6121fe52c4bd6a94f4deecc5c7ec276a",
+   "git_oid": "aec01d29f81e6b6e3efe58963b46338f5279e802"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test.meta.json",
+   "size": 1646,
+   "sha256": null,
+   "git_oid": "d17787518f274be6795f1b991282e27b15beb0ec"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__DINOv2-B-14.feat.npy",
+   "size": 77568128,
+   "sha256": "aadaf30cbbe5ea3ff905125585a5e6046a649c33159c5ebdabd265aa126ec0ce",
+   "git_oid": "53661e2429d3ea0302df763e6c568750d317d483"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__DINOv3-B-16.feat.npy",
+   "size": 77568128,
+   "sha256": "449427b83158f04f64f8bf1544f21c4d9e6b3751fc6b19f6fd02b2ed3b89f78a",
+   "git_oid": "37e6a84c82140926253ca98db89f5255f9ac7da5"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__RN50.feat.npy",
+   "size": 103424128,
+   "sha256": "5d281ec62e443d097f5c837133336b0041be7e6b0f6b45cc27a958e5be2316dd",
+   "git_oid": "772dcfc4cbc3e00b571ee6d0fab95364b8313eeb"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__SigLIP-B-16.feat.npy",
+   "size": 77568128,
+   "sha256": "a50e93c92281d099773479ec5e6076e258ea84ec07aa99db5e12d8d46b000059",
+   "git_oid": "1b707329c16d29e5ddb100a12e3c2be5596a478d"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__SigLIP2-B-16.feat.npy",
+   "size": 77568128,
+   "sha256": "9981cb8d6a38b406aec4edaa86b2abbdca19f96205d4e09449462ec31052e71b",
+   "git_oid": "a51ce6894ee0a03a4bd3412a427405c0c446d8e1"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__ViT-B-16.feat.npy",
+   "size": 51712128,
+   "sha256": "81295f57041c483e36fc520cad681d94e7e78e242092656b9b3155537400cbd7",
+   "git_oid": "806438d96a85fc41f39f6b33b98a77b5b3245f9a"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__ViT-B-32.feat.npy",
+   "size": 51712128,
+   "sha256": "913909e61eb647b4da1e817e9546b8ab57154b23cf3cc89a26c2b85ac1621923",
+   "git_oid": "6d6ff220fa6d03e80e7e54dd30b3fcfa411bede5"
+  },
+  {
+   "group": "feats",
+   "file": "food101__test__ViT-L-14.feat.npy",
+   "size": 77568128,
+   "sha256": "5feeefabde712f499351a8896811be586bc99a3852c04bdb874a7f7f82c68606",
+   "git_oid": "287d6682422b1d9568b5cf7cc8de54029776b2f9"
+  },
+  {
+   "group": "feats",
+   "file": "food101__text.npz",
+   "size": 6728508,
+   "sha256": "7c9e09ae45490ac2a7a082466d9562cb35abe654da2086c9191c1ce2dbb4d3c7",
+   "git_oid": "655ad1e41b1e91ef9d54953d334821ab7bd248dc"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train.labels.npy",
+   "size": 606128,
+   "sha256": "200caef8c8e178e1296842b621c6c9e9222a6bd82d227e8404e414facf9f0800",
+   "git_oid": "5795f21061096d66c849428c18d26d1b58d6871b"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train.meta.json",
+   "size": 1647,
+   "sha256": null,
+   "git_oid": "84b58d8f8654dd15561f47bc106f8eb0cd8e7145"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__DINOv2-B-14.feat.npy",
+   "size": 232704128,
+   "sha256": "4e031176f81f9b01849c4c69cb2ad992bd45381153ce2c3de1adeed68c78812e",
+   "git_oid": "0593ec8a59b9aabf5fa3c2e1200c2c0db7d75819"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__DINOv3-B-16.feat.npy",
+   "size": 232704128,
+   "sha256": "629e068bb7c9e8c742997a012ad1479f6f904f76a0b9dd12a0ae0c7bca65d6bc",
+   "git_oid": "50092540424b9ec2de77011caa6f1daec3f3aaf6"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__RN50.feat.npy",
+   "size": 310272128,
+   "sha256": "54a36446e9f1e351b28a53fc7ead0905599370317b1a80af74767f2147f41593",
+   "git_oid": "0c4c5bc50e296ba80a8df0a3a6c8e74d8d2990fe"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__SigLIP-B-16.feat.npy",
+   "size": 232704128,
+   "sha256": "4b885900579e1cff113d7c501a6db68cf7872baf15837e8efdce3368b85cbf60",
+   "git_oid": "86851d5babeb13d044f8082b94f4bbd9555d0d1f"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__SigLIP2-B-16.feat.npy",
+   "size": 232704128,
+   "sha256": "950929d1e88e75d403d50925e908e9adda697739ada84b45a5b7f4d3a8848f75",
+   "git_oid": "fd78e3e0183c900bb43b08f79a1b2eb60b880117"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__ViT-B-16.feat.npy",
+   "size": 155136128,
+   "sha256": "46eabf26e5ab5a4758bbae0cd546fb92522b02d90c6678279cbf4f597d87156c",
+   "git_oid": "72e41976e6d37280643cd0d1ea644dbc74eb167b"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__ViT-B-32.feat.npy",
+   "size": 155136128,
+   "sha256": "1c0bbb0ab3f4f4d8175e456cefaf20bf6181ef406f727aec7cb7861ca874fa26",
+   "git_oid": "d98f2822a057c9c0108ae0c9124bbe2ef50d62f3"
+  },
+  {
+   "group": "feats",
+   "file": "food101__train__ViT-L-14.feat.npy",
+   "size": 232704128,
+   "sha256": "f40a4b901ca6b16cc85a666b14b0495fe43e2ee0a30c993baca5d3ad486857ff",
+   "git_oid": "9a6994d48e9765d247e4fe87279d38f4aab50d7e"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test.labels.npy",
+   "size": 400128,
+   "sha256": "186361171a139f8617d3ce725b06a01cbc9ae9eac739098b93dc6261ee7aacbe",
+   "git_oid": "529f0d508919d41904f73916805c9ab9d0001b31"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test.meta.json",
+   "size": 14975,
+   "sha256": null,
+   "git_oid": "b2c4368d8181b52d529ac429ae2d44cd5850f96b"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__DINOv2-B-14.feat.npy",
+   "size": 153600128,
+   "sha256": "2e3f14ae21f991e8196ecb56599c0c670cfc50da4b7e48d74357fd7bffa05c53",
+   "git_oid": "c03a6f46317081944bda6bf44b4cd91a92b1e17d"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__DINOv3-B-16.feat.npy",
+   "size": 153600128,
+   "sha256": "904e183a4b258175914b06f1a2479e0621296c04e4192dd90bba4b0f980d4374",
+   "git_oid": "0a0c662713f6a5dcfefdb7ee0bcc0816541f9546"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__RN50.feat.npy",
+   "size": 204800128,
+   "sha256": "3d38ec61d9505ae1070c3fdd96ffc23b4a4c0777473c7f20b2ca91218761ecd5",
+   "git_oid": "ee7679ea6dd8c5adc1b516707b8c21505b8771f9"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__SigLIP-B-16.feat.npy",
+   "size": 153600128,
+   "sha256": "6736d4e74ccff2fba709a90a5d5f09305ba620f25f85b7b4dc371e71d2d6c507",
+   "git_oid": "7583ca54e5fb67cfab9c03c609385ee8e4bd9d6c"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__SigLIP2-B-16.feat.npy",
+   "size": 153600128,
+   "sha256": "3039e505113c7f841f0f8a3859a8d384426e1ca0484611e11625cadbdd1c78d5",
+   "git_oid": "a06166165ff240e42ffcb8e59c76e9b38aae834f"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__ViT-B-16.feat.npy",
+   "size": 102400128,
+   "sha256": "13041f6a060fa95b8611b2abcc8d618c0b6c140cadbb105e68dacb594de5c94b",
+   "git_oid": "77e20bc3963f04376cda19858d3e10dacf4a70ce"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__ViT-B-32.feat.npy",
+   "size": 102400128,
+   "sha256": "ed6042639b4d8ef3e50d0f5e23e8f59eee96f8d1615d1fc63d27c174a2cda631",
+   "git_oid": "72f0d19b2099ca17372fb9d0d43fadad9ef7fb0e"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__test__ViT-L-14.feat.npy",
+   "size": 153600128,
+   "sha256": "3717727a5750cf19e65b5fcb8e899844b5f892da7aba8690852d2ccd9e8bb799",
+   "git_oid": "48f7593cd504041223cb924949b1febc4d55edc5"
+  },
+  {
+   "group": "feats",
+   "file": "imagenet__text.npz",
+   "size": 66565948,
+   "sha256": "be90d8ffef7718387ba90f14312da1b485e2ea29e6fcf4952705ea29b5f377a1",
+   "git_oid": "49a9df76971e495e554af4ccce823be712e703e0"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test.labels.npy",
+   "size": 29480,
+   "sha256": "4760cab86dad4cbc423368d57eb47eb277e92bd388e81a706e63e6470f9a90b5",
+   "git_oid": "6a4cc771a3db6673d71618623e7c61fe570b1d79"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test.meta.json",
+   "size": 734,
+   "sha256": null,
+   "git_oid": "daf609672954ee2b99bb0311b3ede2ce8f8101a4"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__DINOv2-B-14.feat.npy",
+   "size": 11271296,
+   "sha256": "c989a8f3e178c932184f5ed46a0d4b8d08995c6f2e73e74e2b12b7d5b4967527",
+   "git_oid": "7d8ecdd674f35f129da9a3f5ef91fc0aea8a032d"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__DINOv3-B-16.feat.npy",
+   "size": 11271296,
+   "sha256": "8212802fdd7d515b42655707798aac4dc552e676320a6255db3f89bc194315ef",
+   "git_oid": "f987fca4e933b13fcfb7bab7db811bce59cc0709"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__RN50.feat.npy",
+   "size": 15028352,
+   "sha256": "67ee80eebc753567d6de65908f53e8862a103dc0fcb7e80c38f09819dc05cefe",
+   "git_oid": "5c92d106e3443192bf59a6b0cacc86672f7c75e3"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__SigLIP-B-16.feat.npy",
+   "size": 11271296,
+   "sha256": "98f47219509f350fbf425cff2565f3bb6d3a2b54bc750cfe33dd87099c10dda9",
+   "git_oid": "def025fdddcf28254084d2b6158b9f0ca4563b1c"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__SigLIP2-B-16.feat.npy",
+   "size": 11271296,
+   "sha256": "ed818ce361085dd0f8f127b08b482061b1c5c0bce2842fa3b35299052a731294",
+   "git_oid": "fbfe6814cc5e707651e7bfe9e24343614cac3d58"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__ViT-B-16.feat.npy",
+   "size": 7514240,
+   "sha256": "c82d972b71677b7f9982c0c28c60deb6a8dd9f0e6b1b1d5d80bbc79d3a70be4c",
+   "git_oid": "b223008f58f9bbfd2a590699b5d5c09b5679464d"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__ViT-B-32.feat.npy",
+   "size": 7514240,
+   "sha256": "e564cefaee6b5991ef2b345aaaee994706c625e1232ef733afd3a3ee1f7eb437",
+   "git_oid": "4b933323b904b16716737193225adf93c94995f4"
+  },
+  {
+   "group": "feats",
+   "file": "pets__test__ViT-L-14.feat.npy",
+   "size": 11271296,
+   "sha256": "82c9266eecfa94474bf147460be1ff61d32a5231972337e14968d1f43a199d41",
+   "git_oid": "a003978ff3632bbf3e65f6c8d5cf8218afe31781"
+  },
+  {
+   "group": "feats",
+   "file": "pets__text.npz",
+   "size": 2468668,
+   "sha256": "c19d9399942265369263a0889eabae0172fde253059a1ff8653d670aef37290e",
+   "git_oid": "29d9fb8df3d21fe7633fd29072e47c384bd5298e"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train.labels.npy",
+   "size": 23680,
+   "sha256": "fd59f0affad13664bc05400d1037afe8c3440a242f83420bd1a09a2d278a4863",
+   "git_oid": "2f9ece729687152d2d455bf4f2c03de23070ded3"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train.meta.json",
+   "size": 735,
+   "sha256": null,
+   "git_oid": "e70a6ba0869eb267ef9c11cddcd8a15e1bffed27"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__DINOv2-B-14.feat.npy",
+   "size": 9044096,
+   "sha256": "05c28bbfff0bc45cf58ceb60dd24cada1ba02e1789fe3b40d26f5b2447e9da92",
+   "git_oid": "db2bebafeb8a2366957c9ff8697745e76ccb4c81"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__DINOv3-B-16.feat.npy",
+   "size": 9044096,
+   "sha256": "5830b509c2e42527af63084577ec196ccd2c0f8ce82c7e7bb72e746b72774654",
+   "git_oid": "68dd07cb7de2b43c1b8b28b6898f3c75875ac312"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__RN50.feat.npy",
+   "size": 12058752,
+   "sha256": "205111dc6ae682060d5a6669f2b325c4f7f6f3b3b1599b18344b65711d4590a9",
+   "git_oid": "031f3fd00515000342f7976bc98ceae635f15762"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__SigLIP-B-16.feat.npy",
+   "size": 9044096,
+   "sha256": "808c75ff05d81f073b1b24323ef5a154534b1f3fb1d9bba60c0da338989a2c7d",
+   "git_oid": "1a6204bbf6639a3d7f5edf64ed268d97c3922147"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__SigLIP2-B-16.feat.npy",
+   "size": 9044096,
+   "sha256": "d039dafe3bf8b46fd163c2effae9328d360eba295ad6b0e2557a8477f73b9ac4",
+   "git_oid": "0cdb3f6840abbf950557b4a729760d96a4aef203"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__ViT-B-16.feat.npy",
+   "size": 6029440,
+   "sha256": "6150998f8bc502f202b04e77234cff3d967135da1ce682c49801920136e6bc6a",
+   "git_oid": "472382c194f0243a8f62c159b6d4153af60dd374"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__ViT-B-32.feat.npy",
+   "size": 6029440,
+   "sha256": "6d285ccd409dfe9ffbc63af2117f2ce6f6541d776c01f29236780e809d7c203c",
+   "git_oid": "70093dca7e0b247acd2876a110b332dce19190b2"
+  },
+  {
+   "group": "feats",
+   "file": "pets__train__ViT-L-14.feat.npy",
+   "size": 9044096,
+   "sha256": "29ca0f1833147c17f02a19d6f8ed6abf9f1fe9a77486f3796b4f51f8d60fe467",
+   "git_oid": "8f351e0a2cb66a12cdd38db6337da7ff790cdc35"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test.labels.npy",
+   "size": 870160,
+   "sha256": "88396617a04ece02eb1928fa1317757d746684277cfd4116fc284a49fa88a513",
+   "git_oid": "a005f50320a279d7c24dcac7bb1e4469a2cbee9f"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test.meta.json",
+   "size": 6470,
+   "sha256": null,
+   "git_oid": "bae3ce9f19af7a3f53901f7397a103553522eea8"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__DINOv2-B-14.feat.npy",
+   "size": 334092416,
+   "sha256": "9f35e06dd474f802356ce99ebd1a8e47ff1c50e8a5ca665434eaef39995f9cad",
+   "git_oid": "2f1008058fb7e4be850da4cb5d4e0122b2668364"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__DINOv3-B-16.feat.npy",
+   "size": 334092416,
+   "sha256": "f484ae5ef793c557747099853d8dfe3d44c6ca8d74aa0987ef78cda656170787",
+   "git_oid": "3d6912cecf918c4e86e3230b76811f0ac3eb0114"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__RN50.feat.npy",
+   "size": 445456512,
+   "sha256": "af9337b14cc8c240fa509e1c5b8ac05737ad2d47f071eb8b93dec6063683c145",
+   "git_oid": "f8f0bf9ce1d2c3a8508f33f6ef58acceee9a5bb5"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__SigLIP-B-16.feat.npy",
+   "size": 334092416,
+   "sha256": "3d1fdd13e329d958477d04f0eeb9d7c3fa40324030e7ef0bc352c5bf6816a0e7",
+   "git_oid": "e987f51e1c36ebfc55f4e035f3a0139a83733e0d"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__SigLIP2-B-16.feat.npy",
+   "size": 334092416,
+   "sha256": "19471fdf6a7f200db1e1ef12a27ccf8de077669ea9b8f6b19629be65eb418f78",
+   "git_oid": "d3a80c2df18e7c39dff7dda7c8581065c74e785f"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__ViT-B-16.feat.npy",
+   "size": 222728320,
+   "sha256": "8cd78ee00094947108f9e381a568c2454a2a9fe0bff49525772354f175a88f97",
+   "git_oid": "b2456ba6b66310d3fc0cba75ef667cb1303cfb5a"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__ViT-B-32.feat.npy",
+   "size": 222728320,
+   "sha256": "e9b7b832801561539ebdd08d5281a6fba0b711fa603570bdcfe5495208707c95",
+   "git_oid": "0e97fdf1b88d030ad486bd4d93d9f71a1874924a"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__test__ViT-L-14.feat.npy",
+   "size": 334092416,
+   "sha256": "ae06951bfdf9223ab6f6502aca915fbc5d4c56a63fe8b1231f8f8b0d5fc5819b",
+   "git_oid": "b32f3116bfb8b034657f75920b64764e04601e12"
+  },
+  {
+   "group": "feats",
+   "file": "sun397__text.npz",
+   "size": 26430268,
+   "sha256": "0b04d10d1aae1958ee33ba0022563de23b05ca981368fbd9eb6b35a3f6c24d0e",
+   "git_oid": "3e512f5fa671b73e7bb1944f9d229b5d4189d308"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test.labels.npy",
+   "size": 26792,
+   "sha256": "ea7b12fe074ce61ca7bf90d742c1bf24da157c0e2b41565f68f98b65bce6a249",
+   "git_oid": "4a1c560b797888b7a1e832781d33be3632b504a3"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test.meta.json",
+   "size": 1312,
+   "sha256": null,
+   "git_oid": "d86625fec48fa0b57a0cb6797a59b63d0bfafff6"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test__RN50.feat.npy",
+   "size": 13652096,
+   "sha256": "2d5f2a497df6371289ae946fe7c5b617c432364b760e834c2244381f7e67305b",
+   "git_oid": "24f58e383d9f778d02f507de35581dca959548c7"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test__SigLIP-B-16.feat.npy",
+   "size": 10239104,
+   "sha256": "1e977ed4e91d9d3641629a05b7da04ba991b203aefb3c70c5e3136c11f7646c9",
+   "git_oid": "c8312d3b7c62a2f8d35a02f854a5a9dcc607c33d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test__ViT-B-16.feat.npy",
+   "size": 6826112,
+   "sha256": "f1e4c875dd597c26538faa0783622d7618e75c587c1cd447a09caa5a2a16faeb",
+   "git_oid": "3f483166d3a689dbe0a848392ee4742ca0818e4d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test__ViT-B-32.feat.npy",
+   "size": 6826112,
+   "sha256": "61489407230507c98d9cb852a669dae6c46f442b02fd51e90503af557b4c66ad",
+   "git_oid": "1a210e0ac1e065b9c3413e4be6d32bdc1022bee0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__test__ViT-L-14.feat.npy",
+   "size": 10239104,
+   "sha256": "ef21990583440abd1cbe90a005ee23c126ac0876cb6161cf6c4b74b4435fa791",
+   "git_oid": "830a798af1c32abee985170748ecb6887ba4f0c0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__text.npz",
+   "size": 4304666,
+   "sha256": "a34eb0ca5e90fcf66d356e6c34198b49f4a079d6f6eb2d3979a56cde02deda6c",
+   "git_oid": "19adeb924ee78e82b24384831e5b16814b6aa36d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train.labels.npy",
+   "size": 26800,
+   "sha256": "843a0db450753c3fb30e0878a5acc302cf8e610560416e9a8940916c3bf03af3",
+   "git_oid": "71692979468c12483dc72a67bd756be447ff6110"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train.meta.json",
+   "size": 1313,
+   "sha256": null,
+   "git_oid": "c2c80feb62ef4cd237ee5c02d698ebd4fb973f07"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train__RN50.feat.npy",
+   "size": 13656192,
+   "sha256": "43b0882e740ca26c7093cfc850c383e865829a573f44d5204c2f54b937f4fdda",
+   "git_oid": "bdcc2507cf8e29248433f84d68a0fbf05bf455fc"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train__SigLIP-B-16.feat.npy",
+   "size": 10242176,
+   "sha256": "088fab52cbe905a8ec519497ad8774d57a345adeea636238191092100350c3e5",
+   "git_oid": "bfebe7fa7d563bda1ab8648569dcac1230c7e320"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train__ViT-B-16.feat.npy",
+   "size": 6828160,
+   "sha256": "5c3fd985c7cb551763f5e8e8bf3bfe9d57dd4f95c0ff8b524ec50047d99a2bf0",
+   "git_oid": "6ec3fbb53b00691cc541c2a730b90f5862a3062e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train__ViT-B-32.feat.npy",
+   "size": 6828160,
+   "sha256": "a84d819860556aef978ec21923d5894f935ee6e0c4627b993b0391daf5e2b7d1",
+   "git_oid": "f55c88d2cb609dc39e12b7ccde1098c58c278a97"
+  },
+  {
+   "group": "feats_coop",
+   "file": "aircraft__train__ViT-L-14.feat.npy",
+   "size": 10242176,
+   "sha256": "b25f28ae24417cd7bd6a6ace4b88864a6b77cc52349766829d3e0f58227e4537",
+   "git_oid": "2be4a2930708c1a29cb2d23471d2b6a773cdfa7b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test.labels.npy",
+   "size": 19848,
+   "sha256": "678ad2b2d840a42c48804041cbecf05c16ebcab0ef307a12422de5b457456848",
+   "git_oid": "2f97d6af5f5228bc540115763084d83895996b16"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test.meta.json",
+   "size": 1341,
+   "sha256": null,
+   "git_oid": "fe0b10b8adee10f19ca70d1f57c1665108038023"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test__RN50.feat.npy",
+   "size": 10096768,
+   "sha256": "0ddfa0c29b7a91405d27ab7e3a2391747754af871e6ffaa928c1e8685e309a7e",
+   "git_oid": "dc8ce20ba9a97bee73cfa6d0d52de40887544fbc"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test__SigLIP-B-16.feat.npy",
+   "size": 7572608,
+   "sha256": "bdff2f95b0c092ffc3f97edd03045509cbae039ff50ecf9f080e20debb9b160c",
+   "git_oid": "fad84f73b34ab108bdacd2ffce39a2898dc9fe53"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test__ViT-B-16.feat.npy",
+   "size": 5048448,
+   "sha256": "80ebac7bc83870cf506ee9dab7e5d03d8b58799b078d5857789e8b000641551a",
+   "git_oid": "1828efcd8a8d820510e0d9d047e93802515612a3"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test__ViT-B-32.feat.npy",
+   "size": 5048448,
+   "sha256": "e76812296829e5dd26b79209f7b98ec51a0077a4c046b8f14b967cc470457f4c",
+   "git_oid": "5396b5c62d84721fb0a4434072cd517de0669e6c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__test__ViT-L-14.feat.npy",
+   "size": 7572608,
+   "sha256": "a84fa26844d59dc33a17adcfc250a7dc087b3d39df8415b4d3d27141b6d305b8",
+   "git_oid": "9102623cc8eed14fc98fd17ac8401358dafc5948"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__text.npz",
+   "size": 4304666,
+   "sha256": "9d3075c546a4a948997f620269ac68c16d853dc6b0ac4713b466434206fdfdb8",
+   "git_oid": "729ee62a05020420f31427f444ed18ef4a030d0d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train.labels.npy",
+   "size": 33152,
+   "sha256": "228537cdd87590e628a350e5b6bb987288b219feffa709793a7606b045775572",
+   "git_oid": "e5d6544dbb4abfd236b2ae02f8fc7ae423d5e4d9"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train.meta.json",
+   "size": 1342,
+   "sha256": null,
+   "git_oid": "26b4989ef41c48022192df779c65a47bdf2775e1"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train__RN50.feat.npy",
+   "size": 16908416,
+   "sha256": "157d3edbfc837bf8168fe943a52b9a526e4562064a40c1d53f860e8c5741c823",
+   "git_oid": "369c7dd49abe282e7a98b61633eee124f1541ec8"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train__SigLIP-B-16.feat.npy",
+   "size": 12681344,
+   "sha256": "422fa8b0721e2dcb79c746c82e8a1be3005dfbd9115e5e61359c3564cd43414f",
+   "git_oid": "5486ddc5d1ea45d0c1fc131c68f9279ba80f8fee"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train__ViT-B-16.feat.npy",
+   "size": 8454272,
+   "sha256": "71b72565a17f4c83f8d1aa983e9a7525a95b411e7670964c5b87621e5eda1271",
+   "git_oid": "41b3051355d1b6a0a87624d406430d2454cb4c7c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train__ViT-B-32.feat.npy",
+   "size": 8454272,
+   "sha256": "9a19e8d202e35bc89fdd536ae9e65ec652dfe80030c9ed27a28d59abdbbdb39f",
+   "git_oid": "3f463560524c64bb01ec988118913f3c9f13bdb1"
+  },
+  {
+   "group": "feats_coop",
+   "file": "caltech101__train__ViT-L-14.feat.npy",
+   "size": 12681344,
+   "sha256": "8b6170a960a88fdb0e6a67b427376f38b6362e5abd2ea8c3ba2b1320b6407098",
+   "git_oid": "6f176a3ff0ffe00654935410d5391975faf9e4c9"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test.labels.npy",
+   "size": 64456,
+   "sha256": "6879c685ad73f1e10b16b5e1a896e5064cbb43b1c5a25e274df1f47e47941ae7",
+   "git_oid": "7048c8d7528e9ffee2be7087d6a9c35d65304f44"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test.meta.json",
+   "size": 6204,
+   "sha256": null,
+   "git_oid": "667e0e9743c8d92ad01a26a67e3bc22104a55abe"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test__RN50.feat.npy",
+   "size": 32936064,
+   "sha256": "bf6f665b1401cd308833d751e2bcb4f1f3063af50ec3d80f2a3b5f043c0f75da",
+   "git_oid": "2242480b0c5435164c4a6d98208037ae246fd6d2"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test__SigLIP-B-16.feat.npy",
+   "size": 24702080,
+   "sha256": "70099a827bd43eb9555315d4b784142e28f4388675796e5925d97e3c37198ec4",
+   "git_oid": "6868ff05bad164f67d0b5bd30d21062ffc4d75ce"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test__ViT-B-16.feat.npy",
+   "size": 16468096,
+   "sha256": "0e00907c4b773adb3da5347754de67a6a7e0624ef202ee7070fb1d202243cc58",
+   "git_oid": "c92b1264f22820518e1d6999219f519a8d71a973"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test__ViT-B-32.feat.npy",
+   "size": 16468096,
+   "sha256": "66a29ca672958b89bdedce44cc6dfb9203bfaf79989369ec273ece7ac9563b39",
+   "git_oid": "66f145b7d06bc564056311ea9e4d7f3561df3397"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__test__ViT-L-14.feat.npy",
+   "size": 24702080,
+   "sha256": "8cee9ecc6ba66b011c8822ecbf5f958e7b577d3f017681d58f9777c94140690e",
+   "git_oid": "f21670b40ba3502c2e8d42edf35b9ce5bd504971"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__text.npz",
+   "size": 8433434,
+   "sha256": "5310e48970a3994c6ab429393bb2292adadef6f2d00f0a4dbbf5daf2ee06e6dd",
+   "git_oid": "21e1623df3af970d2efa5fb8b24617a7ad5dadf5"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train.labels.npy",
+   "size": 52200,
+   "sha256": "a49fb8b2e7aa39c617b5a76e8d6763dc10aa45448420a0b51a6f3d63b4463e07",
+   "git_oid": "05212bcfb3c7cceeb4cb684d88fa15f618e0c1ab"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train.meta.json",
+   "size": 6205,
+   "sha256": null,
+   "git_oid": "81efc80767eda7ba2954c2caacdc45c2a12864f0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train__RN50.feat.npy",
+   "size": 26660992,
+   "sha256": "c869e28d21f4f397f54f489fb41763c4416cb2830d810610d8dd2617b29d48e4",
+   "git_oid": "2ddf090d812a7823500ace2564384d0331bc4c99"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train__SigLIP-B-16.feat.npy",
+   "size": 19995776,
+   "sha256": "b602ec94a41835bc51b31efce26a6f9d5149829c031d06fb647597406a88b5f9",
+   "git_oid": "3bd78686a5bd5a9f62bce8e9442b1eab5cc7a016"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train__ViT-B-16.feat.npy",
+   "size": 13330560,
+   "sha256": "b2833318dd0469beb1e67a087a446740a5b4449987cbb44a333f39bcaddb5175",
+   "git_oid": "5e1669667327f3e617cf5c0f9a45545933248cf7"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train__ViT-B-32.feat.npy",
+   "size": 13330560,
+   "sha256": "295ce7a01eb749b3543f7c3bcba326d0850078853480459847c2ca689bcdff2e",
+   "git_oid": "4293266390e7fead8d10248820d30047f7e819f0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "cars__train__ViT-L-14.feat.npy",
+   "size": 19995776,
+   "sha256": "1b2cce15542aa941b5c994968bc0abd9c1af389e153cfd3fc81c81e41403f84e",
+   "git_oid": "a2d79b9ccce0a5cc65fef2f1b1c3d6b473a18918"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test.labels.npy",
+   "size": 13664,
+   "sha256": "8eebc6424252b16e13c63d5232cda003e544af648a0347bab78e9a54e3cab2e4",
+   "git_oid": "536362011cf94b585f9167698d1a704a6a8dd933"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test.meta.json",
+   "size": 695,
+   "sha256": null,
+   "git_oid": "4c194b31e60653be212f171da263f8e7df4e91c6"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test__RN50.feat.npy",
+   "size": 6930560,
+   "sha256": "988bf4929dd4ae88255456c626937e36ed6b9d546b092646c2440f8a847e393b",
+   "git_oid": "dda0081e9dd02ed07361d4951da23b1d39e8e6c0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test__SigLIP-B-16.feat.npy",
+   "size": 5197952,
+   "sha256": "73be77c33b567a6a736b3c505ebf9b583e05ba30de558e0785d633d8d7d8b79b",
+   "git_oid": "741b65209631dc595683527867cf04175ded661e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test__ViT-B-16.feat.npy",
+   "size": 3465344,
+   "sha256": "a9f1633d7ca9df5fb89d313d12de8074de5060e7563982ef1d1d233a134c3870",
+   "git_oid": "44a34803295aa36d99982bcc3dae09668a5c881b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test__ViT-B-32.feat.npy",
+   "size": 3465344,
+   "sha256": "089eec9777f46f8852e615fa22134d6a46c7d34806b9519e0d7b2756f84ae360",
+   "git_oid": "8209828ee6d29d2e5bec175ecaa721fcdb92f6db"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__test__ViT-L-14.feat.npy",
+   "size": 5197952,
+   "sha256": "2816beb4f688d0cb8a7e6f5dc2cfdb967f3657b3d5b821fef7cd2c236f175bf3",
+   "git_oid": "d84f9f53ce12bd2fe8ba4c7bb990f728e12fae2d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__text.npz",
+   "size": 2025242,
+   "sha256": "4ed5c41fe6805aab5c4c7b11b8d33bbc42c73cd4918790fc22ab0d312635a167",
+   "git_oid": "c09822bfe6af4f5956b0be8f752b23d0e8f762d9"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train.labels.npy",
+   "size": 22688,
+   "sha256": "e671ddf000d53f00362c79d91db672480faa3e3076f074f7967e3d16156bfe44",
+   "git_oid": "6852c88e7f95538272051c025dfd1817b0970130"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train.meta.json",
+   "size": 696,
+   "sha256": null,
+   "git_oid": "3478b5bed6adcffe2ba75dcdca6d6eaef1525db5"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train__RN50.feat.npy",
+   "size": 11550848,
+   "sha256": "ff3a398d6deb1c2e05f11529c48ab8a1b1d1aa0b66b2118439a71bb461a87fbd",
+   "git_oid": "9a172dd0f0f31e77d48d45e5bf2a84d51a4a0eb5"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train__SigLIP-B-16.feat.npy",
+   "size": 8663168,
+   "sha256": "c5ebb5f38b77668183814ae4041af30ef2087b64293ad78baf38c10debdd79c8",
+   "git_oid": "a3bb3005bfdecf0b312f68e634102a560ccf4034"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train__ViT-B-16.feat.npy",
+   "size": 5775488,
+   "sha256": "af32da53b1cc64f501cf331c47c2be66432af4d616aa6422cbb86a8fab5ce77d",
+   "git_oid": "8118e4cea10552d7efc9fceb5d82c17fcaafa4e0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train__ViT-B-32.feat.npy",
+   "size": 5775488,
+   "sha256": "c145ccc9f7615e79c1310fd127a5affdda94281548c422083c7de869a50529b6",
+   "git_oid": "8101d94dbbb3ad12c2cf9554ec2a88dbb763267b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "dtd__train__ViT-L-14.feat.npy",
+   "size": 8663168,
+   "sha256": "086708ba02c2c7a702d1ab70662fe72507a26b232252990402f7ffc91b1acb37",
+   "git_oid": "34096c518119e031710081513f8086eec3c40034"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test.labels.npy",
+   "size": 64928,
+   "sha256": "1de7195684e72c0def4708b9f6f04a305177efa64b5129133ea0d5c236ed280f",
+   "git_oid": "9178063314fdff8a9addd3cd16a64445b56a8e5c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test.meta.json",
+   "size": 355,
+   "sha256": null,
+   "git_oid": "e7d547b6ce57c6f9211ff3b47659df842d4247c4"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test__RN50.feat.npy",
+   "size": 33177728,
+   "sha256": "b1543747a3f5fee719225ebfa567219c1bfb47715d90d927419f42e504bc7255",
+   "git_oid": "21abcc3529a21ce3e338b3e745a3d5032adb1234"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test__SigLIP-B-16.feat.npy",
+   "size": 24883328,
+   "sha256": "aa94ae3f3999733e154f07d31c16fd7de991fee7ef155454c5b9dea8e8ab04d4",
+   "git_oid": "ea50159dfe76747e104582811ad4973a9ed4bbf2"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test__ViT-B-16.feat.npy",
+   "size": 16588928,
+   "sha256": "ec3b7de601e31e621d032c10e258da805bc8c9ff15fa66232cbd97e19566fb60",
+   "git_oid": "3eae0d04c4e88d9172f9a731932059405fbec000"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test__ViT-B-32.feat.npy",
+   "size": 16588928,
+   "sha256": "74f6a68bd092a1476dc212b45cce80226d2660bc392fc6fe4c0a4982cd9ed3e4",
+   "git_oid": "8b11c9aef2e4094667fad5e92a0729ed276ab998"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__test__ViT-L-14.feat.npy",
+   "size": 24883328,
+   "sha256": "3f62a5ef17856297568926c8c914cbc3e9143278e1bbcf7c077f21131670b227",
+   "git_oid": "961ece13e42bb62f7a22d64bc4b907df4784b700"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__text.npz",
+   "size": 433946,
+   "sha256": "47578f1cabb187303aa3fd510bd7b6cdc3eb0dcafda8d9b5abde491588d8784c",
+   "git_oid": "8a697f633d26c7ad04d25f7a4e81cbace9a2943e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train.labels.npy",
+   "size": 108128,
+   "sha256": "dbf672640d42e99d3b31191ec9c8d12ee369698351a4520bc0b612d70342b7de",
+   "git_oid": "a6180c766f64bcdd92a2e183d410bfa700d75808"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train.meta.json",
+   "size": 357,
+   "sha256": null,
+   "git_oid": "b43cb1578f697d70e8af4546287d26554ebe7638"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train__RN50.feat.npy",
+   "size": 55296128,
+   "sha256": "cd032f1b30c4b752328f495541da6da5153026224ff19f777740acbf2e970968",
+   "git_oid": "b1b610196dac826e253af9f08377c1abfeecb8d5"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train__SigLIP-B-16.feat.npy",
+   "size": 41472128,
+   "sha256": "d6f50049d2e52313cae11876ec4b02ac40bd5046c6448954ed177d9b2596dae6",
+   "git_oid": "2b417d95f1914f0b574d0d473b571a85659c89bb"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train__ViT-B-16.feat.npy",
+   "size": 27648128,
+   "sha256": "ea1d18ab9071c18722acff74891ed96d0bca57d4ea2b8ab54be88ccc782ad620",
+   "git_oid": "58deed78b73cdd6a87d3452e880555fb4ac89a8a"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train__ViT-B-32.feat.npy",
+   "size": 27648128,
+   "sha256": "e8602362f54416d4113f309569d424e5b66fdfff6e750087d695210d86b51d6c",
+   "git_oid": "5bd21495839e5f9edffa4ec74c3172cbc9daad09"
+  },
+  {
+   "group": "feats_coop",
+   "file": "eurosat__train__ViT-L-14.feat.npy",
+   "size": 41472128,
+   "sha256": "402763e3f268fd2cb04bda1bf35a60161f139ae4d319cad9d24d73ef1d2ac4cd",
+   "git_oid": "d659c94fe05752dc27885ae7029c8c632404a2f2"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test.labels.npy",
+   "size": 19832,
+   "sha256": "98b5fc8a7d3e4d071b5fd44b762a371eb5d20ec88faf11c91ec2143c613db7f9",
+   "git_oid": "23c043d319102713d365c219b12456f8dfcea006"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test.meta.json",
+   "size": 1771,
+   "sha256": null,
+   "git_oid": "4067a0c908036fec8530f9946631aef36eb466a5"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test__RN50.feat.npy",
+   "size": 10088576,
+   "sha256": "b9443134076b6f45af0050687473547318042f4d9ebd6b0271cb4b10002a1eb0",
+   "git_oid": "e58c90c05e5f223136ef578f612d7eb1c21f29aa"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test__SigLIP-B-16.feat.npy",
+   "size": 7566464,
+   "sha256": "e6f5c8da2209b98e8961090b6a9b36bbfb32c2a7f1d8ef3ce19de1b9c392e6e2",
+   "git_oid": "6f0ef99898593035da49a6262eedfe3a132ea9fa"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test__ViT-B-16.feat.npy",
+   "size": 5044352,
+   "sha256": "2ccb1e14178ec1568449b773b57ab356b597784ee0969ee02ae85a98d373d5c6",
+   "git_oid": "58d39bff64ad8d9a3883893de9b5d0f466179ee4"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test__ViT-B-32.feat.npy",
+   "size": 5044352,
+   "sha256": "89b7f9d6e97dc8397567df8a2f9ed998f19918015396d50db21fec39be804a46",
+   "git_oid": "9c6016e0f3e4e31996466e20375f7254c024adb1"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__test__ViT-L-14.feat.npy",
+   "size": 7566464,
+   "sha256": "e527b7f7d7e0562b688115bc2f5344b6ab3240a0ba5eca07f63acdecc37a3799",
+   "git_oid": "a5c3dc30f94cf905a245246c216b04ceaec04c30"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__text.npz",
+   "size": 4390682,
+   "sha256": "53a45c06208fa75e49c6c46dd681608666d38ff25cbabbee0e91f317476e9870",
+   "git_oid": "7ce865863b07d31c974c9601b248cd551c83f4ea"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train.labels.npy",
+   "size": 32872,
+   "sha256": "59c35ee18b0d47ce63797693c12b736f20ceb787f59c6184e971e3cfc7188612",
+   "git_oid": "a599d9216f1bb98c0f51c25069859e4b29473c21"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train.meta.json",
+   "size": 1772,
+   "sha256": null,
+   "git_oid": "20946cb392415144b7d3720991eeb390a85dc0f9"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train__RN50.feat.npy",
+   "size": 16765056,
+   "sha256": "3fdcf99e63e183401abeae8c5695fc201197850914e3358e62045d26868807aa",
+   "git_oid": "ca39e0d49187a30963fe7ac1157ec5c6fee15b8c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train__SigLIP-B-16.feat.npy",
+   "size": 12573824,
+   "sha256": "bbd3cf0eff88990a6b4b3867e9870aaf8046102cdac3a6abdf2c6b32ebe81f9a",
+   "git_oid": "e4e6b53ce0ba2a3f28ce9b0bed7a7007cc3e4e70"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train__ViT-B-16.feat.npy",
+   "size": 8382592,
+   "sha256": "1779e788b4a4df29f5b0187810cfd99d638b24e699c8f12211a165cf3f9b0a01",
+   "git_oid": "be68a3ccca25a01cd8abee07cb1ace242d4b767e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train__ViT-B-32.feat.npy",
+   "size": 8382592,
+   "sha256": "3afc292cf514fd21d466ec4c670507ea78930962a53c6ecea23c1b8cb189aa42",
+   "git_oid": "43e2df84a17d98e402059a9c7118ad4978347ef6"
+  },
+  {
+   "group": "feats_coop",
+   "file": "flowers__train__ViT-L-14.feat.npy",
+   "size": 12573824,
+   "sha256": "054415fab9f98b58d7708ee201f8cd21d6b41195f6f707b7faa1a6f589a21c7a",
+   "git_oid": "b877cc8b7914a5886a0592cd48f779363449cf19"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test.labels.npy",
+   "size": 242528,
+   "sha256": "cfe089cefb7a724fd6a1125d937a70893c1b033616a4720445659c7f217c9815",
+   "git_oid": "67779ff7db32e465b9ff43b37c1a8fc24c80fb1a"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test.meta.json",
+   "size": 1653,
+   "sha256": null,
+   "git_oid": "d7a61dd9796d903ea1c2e452ce0457af552c1c25"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test__RN50.feat.npy",
+   "size": 124108928,
+   "sha256": "e60b9c7fac76481d4a1675d541fac6149f497ac5114107d0588d2e2796eb4d27",
+   "git_oid": "a8836bcba492cad6d98a01c1937e244000b90184"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test__SigLIP-B-16.feat.npy",
+   "size": 93081728,
+   "sha256": "c7f6a447c7f5140084d898c298f729d4c368593528466825ac8ca74eed2b8d20",
+   "git_oid": "8b3730be3fa35fb60882bfde119f26be89da9fae"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test__ViT-B-16.feat.npy",
+   "size": 62054528,
+   "sha256": "ad2c56461481fe91d475bc64326ef13009b7255d2bd90a10a8bb4a5761d1b33c",
+   "git_oid": "f3aba3c1e57715888f4019a8b02657506f9b034e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test__ViT-B-32.feat.npy",
+   "size": 62054528,
+   "sha256": "35c215475b9c87f3c2ad5fa80dfb05551a8e7fb988f9c29a0d2fefa588f4291f",
+   "git_oid": "e5cebb4d24758b8c892f4d4dd685b86e67260dd3"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__test__ViT-L-14.feat.npy",
+   "size": 93081728,
+   "sha256": "d153d3a542e2d96cd56ee42470cf9ade797ab5abb3cf048d5e372f5749211888",
+   "git_oid": "8f896fe833fe63b9aac78588acbccf8331416ed0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__text.npz",
+   "size": 4347674,
+   "sha256": "803d120674c7d2fdd8539a275fd7485e2ecfcfe4835d4f54d09a5102cf66bae7",
+   "git_oid": "e72a36e333306476d2b7cc76e3001bf57f030859"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train.labels.npy",
+   "size": 404128,
+   "sha256": "084c34df0fc93d058c84aed70d4fea9a91102975bdae06233119d3ee92aba29e",
+   "git_oid": "399dd7617981841154d73e4b85dc9e0ccd1988c4"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train.meta.json",
+   "size": 1654,
+   "sha256": null,
+   "git_oid": "fcdf6c5b9b72d2278487fd3cb5e7dd63792a186d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train__RN50.feat.npy",
+   "size": 206848128,
+   "sha256": "6572d0f91cdc7e23a2ac1bbcf229e2ae1045fdf7582d1cd122db4fe3b74bf966",
+   "git_oid": "bae7b4373a58e66e245bbf660f7017293133ece7"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train__SigLIP-B-16.feat.npy",
+   "size": 155136128,
+   "sha256": "9c65abcfba0cc358b628d8d04dcfbe38106490288667c0b6b015b5af44a71d90",
+   "git_oid": "3fef58dc5f8d14a9a68a9d5f4f5d5a35f9a27b20"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train__ViT-B-16.feat.npy",
+   "size": 103424128,
+   "sha256": "fb6e3d3200592dc8cd021e2e151f36adb3f5f67d8b4ee84085f59e5b9394177f",
+   "git_oid": "eea15c46ff80429911518a6ba903e8910f3dbff3"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train__ViT-B-32.feat.npy",
+   "size": 103424128,
+   "sha256": "181893d15f440ac6000b79bf3723488c5372c195547bdb199f40739d64504b96",
+   "git_oid": "5e5cebdda0d6ab1c4ecd6e705ae7fbd33fa83559"
+  },
+  {
+   "group": "feats_coop",
+   "file": "food101__train__ViT-L-14.feat.npy",
+   "size": 155136128,
+   "sha256": "2d370140027b1cedff779e707e75f971ea25416441c3c8c4f07c645414b46305",
+   "git_oid": "2713aeea331217bcb803073d85d4993dd828ae60"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test.labels.npy",
+   "size": 29480,
+   "sha256": "c6d49cec50423e6b0b699740c933ae50563da4c3cafe4daed53dec0c912627db",
+   "git_oid": "c73c5458ff1502b8825f8d8aa52e4926de15d163"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test.meta.json",
+   "size": 741,
+   "sha256": null,
+   "git_oid": "2e974a3611ca29f73526b022cc2edd2246e95c9c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test__RN50.feat.npy",
+   "size": 15028352,
+   "sha256": "b202b444cf3953d712350381b8112581719cc67119b1a348436eafb961366f06",
+   "git_oid": "6eaaaa655a2598f363810a1d580c77b0b6f0eb5b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test__SigLIP-B-16.feat.npy",
+   "size": 11271296,
+   "sha256": "9d29feada22b66d9f4454429704d88a118565a4082ef1232b9317b57d35aeb0f",
+   "git_oid": "5c641d2db3ec0676375cfb0e9216cfa2ccfc6197"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test__ViT-B-16.feat.npy",
+   "size": 7514240,
+   "sha256": "6e90430518fb2b631f69f15dd5b05aa7bf35e2ba48748e66f28ed0e74e787d23",
+   "git_oid": "ac3fec55f5180dc1468d884fa24972c535563e6a"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test__ViT-B-32.feat.npy",
+   "size": 7514240,
+   "sha256": "ffb9d84504262829882a5715c231a402a81021a3fe89c418e8a26fe8e7e1487f",
+   "git_oid": "f3c6781d7c6848a48249d51cdb07f74837408d2d"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__test__ViT-L-14.feat.npy",
+   "size": 11271296,
+   "sha256": "a18448c7054e776601f209a5bc405f1bb5037b1c4ea935e744c16de158ed28b6",
+   "git_oid": "9901477ebd77c842604a0eee73914a998b57b58c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__text.npz",
+   "size": 1595162,
+   "sha256": "3b40fc877c625d205281d16edccc9a3c28ac4b1ec9bbc25321237f4748814b80",
+   "git_oid": "bd2cae5891809ee1e576d2aedf587f6714ada6e2"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train.labels.npy",
+   "size": 23680,
+   "sha256": "b1ba3890898916cb40687715db8e6773986805080947f98b39f8a16b9fb1cc9d",
+   "git_oid": "55c02571d12e5c1ca616439d49add10f3d6ec452"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train.meta.json",
+   "size": 742,
+   "sha256": null,
+   "git_oid": "934f26c93e3611e04fbd3a798036b6b34e3bacab"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train__RN50.feat.npy",
+   "size": 12058752,
+   "sha256": "dcc580f31be654cbe3ce3ccc644f9d2385b856f737461eca5783e7fd7a1d8e80",
+   "git_oid": "472a418828723703dae399fe52a65dbe71fb7c54"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train__SigLIP-B-16.feat.npy",
+   "size": 9044096,
+   "sha256": "19fab067f94318089bf843aef6c0fec05e481e92ba5f5f299a3c65728df47e68",
+   "git_oid": "3acd9c0f3f4ecccd08fb1833ebd1b2bd8bdffddb"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train__ViT-B-16.feat.npy",
+   "size": 6029440,
+   "sha256": "789973b3d043abdca59ec7c193afe6a767ebd34a696be639409574c7e4d0b9b7",
+   "git_oid": "3e3a431433945d27c9b0514dd562419547b00613"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train__ViT-B-32.feat.npy",
+   "size": 6029440,
+   "sha256": "4c782f89de616745611574869bb21ea28f3ffb90114fd91a6b3866f065bc155f",
+   "git_oid": "8ff008ea3ff2f0e326247f770ebd5e5d10d24510"
+  },
+  {
+   "group": "feats_coop",
+   "file": "pets__train__ViT-L-14.feat.npy",
+   "size": 9044096,
+   "sha256": "245e7b1e69fa9663944294c4a122ae1c57233b7f9ffc054930cb356b9078ae82",
+   "git_oid": "bf06d84e8a5baff5d0bd096154423dfc2370930e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test.labels.npy",
+   "size": 158928,
+   "sha256": "798a45925efc35c081e878319cf21bc327c583cc9b33d7fc6a6036761fd96a99",
+   "git_oid": "76527d552270d08dd12991eaf8421c5fb7b69140"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test.meta.json",
+   "size": 6476,
+   "sha256": null,
+   "git_oid": "158007a2f1bc2845a107548214fc3648bf1b0874"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test__RN50.feat.npy",
+   "size": 81305728,
+   "sha256": "fb5b71d90259f9d95f3c34ff1620531fe0b4b069dab95758847f1c1b199185ed",
+   "git_oid": "1beba75aaad8cf93e57b03be5005a1423f6dc68e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test__SigLIP-B-16.feat.npy",
+   "size": 60979328,
+   "sha256": "691c78aa9924f0ff856b7bf82c911b38190525b8f4d05546c5dc27aa14d0fd65",
+   "git_oid": "e58927cfc3bf3480b4475ea3f2b940e1be226698"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test__ViT-B-16.feat.npy",
+   "size": 40652928,
+   "sha256": "ff0ac0f9bf63b45c03072493949b0dbdfa3a978b05970c66ec2688bc13900fec",
+   "git_oid": "3e215be27ee407bde8f12e1bdffae7696527e350"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test__ViT-B-32.feat.npy",
+   "size": 40652928,
+   "sha256": "f31a12082aa5968013d841c9f21245aa474b08fec5ac39c1312f3c68984a48d1",
+   "git_oid": "cddc49f8e9508c0b434991eef332d5f7d8aa0ad2"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__test__ViT-L-14.feat.npy",
+   "size": 60979328,
+   "sha256": "c5c10fd32328056e758b9b8f8f6d4df5845ff3c594742d67f586d120e3c99fc9",
+   "git_oid": "e756017d59684822ceb834e243e96bc258bfb424"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__text.npz",
+   "size": 17078042,
+   "sha256": "34d13de67f75ba0bb71d9b362b6319eeea121975cd9fd2317c04b757b2c2ae24",
+   "git_oid": "516b1d9b524f108c12f1f90d429dd3826d1f88bc"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train.labels.npy",
+   "size": 127168,
+   "sha256": "1bde2f524611edfd3c9e99aaf372ff5abe5667a341f732cdb9d4123b707e75a9",
+   "git_oid": "2432322ac46c3c926a8f761267c52413c2faac1b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train.meta.json",
+   "size": 6477,
+   "sha256": null,
+   "git_oid": "330d90607eb154d6d2ea2b3cc8d8f04d4693d60f"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train__RN50.feat.npy",
+   "size": 65044608,
+   "sha256": "704eb3c824750b7e4f6694dbb064abb969ed07806266ef524fd917fc1b1ecc7f",
+   "git_oid": "ac466273924952d9317e362581a1a11e68f04ea4"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train__SigLIP-B-16.feat.npy",
+   "size": 48783488,
+   "sha256": "2f0b72d22d1aa282e38f31236d0dada7ed5ec7f1dc02df1e58882304d27fd9e6",
+   "git_oid": "8900d262dc8256a37c2ad32bfa069cb9937a556b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train__ViT-B-16.feat.npy",
+   "size": 32522368,
+   "sha256": "23746395a4846e86e6e9f86834a98a09ec19bf97cfc943364fe9b8a1879d6487",
+   "git_oid": "77df12a5eae0cb44417a3b8350b7a6441d5a7d39"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train__ViT-B-32.feat.npy",
+   "size": 32522368,
+   "sha256": "b9d97ac0e92487768fbc7340770f720e2ffa1f405f8aa359be2133305ab71b20",
+   "git_oid": "b2fddbcb8247fc71fc62c104c5a9f545d52617f3"
+  },
+  {
+   "group": "feats_coop",
+   "file": "sun397__train__ViT-L-14.feat.npy",
+   "size": 48783488,
+   "sha256": "68f85f60c317ffda744deef042a4abeeaceb0216f0cb97d69e6c6f351d632343",
+   "git_oid": "d95ee67020d869c538b76c6cd117f03cd1c6f333"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test.labels.npy",
+   "size": 30392,
+   "sha256": "deb829703f48676876967d427abb8c36914afda44ba90f4e403b48033d643614",
+   "git_oid": "e74d85550190a53c833e3eda411353bd01c900d6"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test.meta.json",
+   "size": 1745,
+   "sha256": null,
+   "git_oid": "559ffb2e346a15b066b3c4739c24c93b8ee41b49"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test__RN50.feat.npy",
+   "size": 15495296,
+   "sha256": "dc0cb32e1c75f6b46c6c49895d60b2b31ac742e869fef3bcc8bd6c006335dfbc",
+   "git_oid": "ebad8c111b401d8936c4ad7b3ac0151a1369c5b0"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test__SigLIP-B-16.feat.npy",
+   "size": 11621504,
+   "sha256": "342873db47785da8364760053f2245be7333a81974e3e937cd8008c5c5373f9d",
+   "git_oid": "cc3d44dc97063ddab8b5dc491cc950d0d2ba092e"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test__ViT-B-16.feat.npy",
+   "size": 7747712,
+   "sha256": "b8a096c29f1f8a55cf9ead0d47794f2de49b1ffa3e735f357ea8162eaf1fb436",
+   "git_oid": "f034164b4f438b2423e28deb9879be297c820fdd"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test__ViT-B-32.feat.npy",
+   "size": 7747712,
+   "sha256": "35d0df767ab941feb1ebe1c2b0e84b1dde6f8a13b2f8ce9c08bf006eef3a7261",
+   "git_oid": "01e201cb4a76220b7faf46aa3396cdbdac9da771"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__test__ViT-L-14.feat.npy",
+   "size": 11621504,
+   "sha256": "0e95f3d52264f743e093466d968659ef6d900bbfb71353a390ea90220529c741",
+   "git_oid": "a486de93eaec73234e5aa35ebb2628c24cbb34b3"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__text.npz",
+   "size": 4347674,
+   "sha256": "1ada4807a1b823355058c9369e8b898f81e69b6fa16ad6048838ff004169441d",
+   "git_oid": "30789b99066647e352aae5796c581c784f6777ed"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train.labels.npy",
+   "size": 61240,
+   "sha256": "2d06759f2b0e2b2bf3b863b9bedd6beef79f332f46da2f21ea193b22e2eb7d8c",
+   "git_oid": "ae3041042f64854e30c4ce493dc28a821a77fadc"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train.meta.json",
+   "size": 1746,
+   "sha256": null,
+   "git_oid": "92efc128d217a10b5428f80469a0e6a3a58699e9"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train__RN50.feat.npy",
+   "size": 31289472,
+   "sha256": "93033fe655597cfa10a138774be975ab66429e69f50d9b62e5ebaf0d86126f0e",
+   "git_oid": "60847069db776fdf60956890eb741907a89124b1"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train__SigLIP-B-16.feat.npy",
+   "size": 23467136,
+   "sha256": "bb44ce38ff64f039d3de177a4670ef2d3d8d15566fc91c4d14821e76500418de",
+   "git_oid": "56186b5ab9ccc68389d9f6af580b19fd0a98c3cd"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train__ViT-B-16.feat.npy",
+   "size": 15644800,
+   "sha256": "579594896a660ecaa805f40bdde53ea81a10fd95dbf70a7223ed60db40d631e8",
+   "git_oid": "d635243143b5db5f8ee7840e73aa8de28efc5c5b"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train__ViT-B-32.feat.npy",
+   "size": 15644800,
+   "sha256": "6c0774ec10054eba1ee59d723508a8f555befe78ffa76d24cdad42a35960c7af",
+   "git_oid": "a3724be02092c2687ee66e06e361d5b2d925194c"
+  },
+  {
+   "group": "feats_coop",
+   "file": "ucf101__train__ViT-L-14.feat.npy",
+   "size": 23467136,
+   "sha256": "3c39324d91c872ea1388f1131d28a5e22abce5774afe2a6b4befc87ddea2f392",
+   "git_oid": "d63d73093d97d4af424613d8ca4fdde4fdcd2e5e"
+  },
+  {
+   "group": "results",
+   "file": "boot_coverage.json",
+   "size": 829,
+   "sha256": null,
+   "git_oid": "b7bb830d51a0c5b66b97def9a8129f2d20e68c8e"
+  },
+  {
+   "group": "results",
+   "file": "capacity_probe.json",
+   "size": 35400,
+   "sha256": null,
+   "git_oid": "395932eee4de306426ac368300a2b16a6ccdfe99"
+  },
+  {
+   "group": "results",
+   "file": "delta_counterfactual.json",
+   "size": 50765,
+   "sha256": null,
+   "git_oid": "60da05a325133c63cc6d4dbf32b8df7cde02c029"
+  },
+  {
+   "group": "results",
+   "file": "formal_all_light.json.gz",
+   "size": 67894194,
+   "sha256": "e87e4636951a1f1f2550783405caf892acb0244cd003a6d1ef00be00e7714f10",
+   "git_oid": "d522f6110747cd3114259a643ccbf93c86b2476c"
+  },
+  {
+   "group": "results",
+   "file": "formal_aug.json",
+   "size": 330380,
+   "sha256": null,
+   "git_oid": "f9daeb42fab0ee35e4884f3d3d1a0369279eb9c5"
+  },
+  {
+   "group": "results",
+   "file": "formal_coop.json.gz",
+   "size": 5794146,
+   "sha256": "ad0fe7a0009fc70fc9aa70b9467e046331a9b176105b179450070a2d89b40c61",
+   "git_oid": "b0e912938cb1deb03516f074e09bdd9244dd694a"
+  },
+  {
+   "group": "results",
+   "file": "formal_siglip2.json.gz",
+   "size": 7898580,
+   "sha256": "1ac9508c1b85442ca913f020159c325cdcfb9c0f4e92ec7a4cfa2acebabd477a",
+   "git_oid": "a02d6154cf76683afbeff7998d5feca0bc76ff2f"
+  },
+  {
+   "group": "results",
+   "file": "formal_tiers.json.gz",
+   "size": 53293,
+   "sha256": "4b1c66e6c008d1f61910e747a6edbe961086ea6744aeca1795b9c8ce148300cc",
+   "git_oid": "715d35d8780f1b4a18cb776700dc9fe7daa0c119"
+  },
+  {
+   "group": "results",
+   "file": "geometry_probe.json",
+   "size": 1560,
+   "sha256": null,
+   "git_oid": "1d7c78733b6f91a3e295b3261c492dc9bb52a30c"
+  },
+  {
+   "group": "results",
+   "file": "precision_check.json",
+   "size": 1709,
+   "sha256": null,
+   "git_oid": "f2863e28edfd9b554ce4461dc7bda5199a55feaf"
+  },
+  {
+   "group": "results",
+   "file": "probe_oracle_geometry.json",
+   "size": 88204,
+   "sha256": null,
+   "git_oid": "6c93528aeaa201709a013c5783c1a07c0c7cfe1f"
+  },
+  {
+   "group": "results",
+   "file": "sanity_B16.json",
+   "size": 2818,
+   "sha256": null,
+   "git_oid": "1f6011347413c4a4b9b963e11d421493c6df27b1"
+  },
+  {
+   "group": "results",
+   "file": "synth_validation.json",
+   "size": 47872,
+   "sha256": null,
+   "git_oid": "767e25b9aa7a4f7d68e04a251c9cb164adb758db"
+  },
+  {
+   "group": "results",
+   "file": "vision_only.json.gz",
+   "size": 26335,
+   "sha256": "3d9572090c83a409d9250648b91df57fec37a7846c646e74bf1fc50181a96042",
+   "git_oid": "e2886ef8b6f5276c9f692e7db4e19ffa9faf85ae"
+  },
+  {
+   "group": "results",
+   "file": "vision_only_v3.json.gz",
+   "size": 26533,
+   "sha256": "6de5da0601bab1e208cd004a28db48a697c19b8cadf05219386f5043b4506214",
+   "git_oid": "2c32fb0209aa4c4a16d77bc94707ab9fcbbd3944"
+  },
+  {
+   "group": "supaug",
+   "file": "aircraft__supaug__RN50.npz",
+   "size": 262170112,
+   "sha256": "d34088a03a7c3ce7e7cd791a4d96db2439d67dd1966e182df76d46bf947e8550",
+   "git_oid": "8405238f4bd91c45703899518df89d3dfe0adc01"
+  },
+  {
+   "group": "supaug",
+   "file": "aircraft__supaug__SigLIP-B-16.npz",
+   "size": 196634112,
+   "sha256": "7713b507390e938e62c2ace75aa507ec2d4a1b0225215e3874fc5c5b1254a173",
+   "git_oid": "1871c48e405d4bd12c9dac7566282a68504f3c8c"
+  },
+  {
+   "group": "supaug",
+   "file": "aircraft__supaug__ViT-B-16.npz",
+   "size": 131098112,
+   "sha256": "75f38ac7a7bab6749d18efd85323af2614a8effc1b46688e73c86878cd26370b",
+   "git_oid": "b4ac0516c7a4c4f9c6bebc053075239f03ffacca"
+  },
+  {
+   "group": "supaug",
+   "file": "aircraft__supaug__ViT-B-32.npz",
+   "size": 131098112,
+   "sha256": "2af1876a4bf323d8fae2f91d6e5e7ae325687327b40c26da3ef4d3a1ab70525c",
+   "git_oid": "46cf6a907d571f700bc1f0f7d51d55e6dfa11518"
+  },
+  {
+   "group": "supaug",
+   "file": "aircraft__supaug__ViT-L-14.npz",
+   "size": 196634112,
+   "sha256": "2fefff8a422ca1d1578a4d6845a978994ccc2687d2eaa62aa3bca8244fc119f9",
+   "git_oid": "2bfcf2a709517a0a94828e8a5bc4b365dc78fa6b"
+  },
+  {
+   "group": "supaug",
+   "file": "caltech101__supaug__RN50.npz",
+   "size": 222516960,
+   "sha256": "6350053a5b4cd02bc8f7bf56751eb82438a860ef30eef77c5c81c7d42021b394",
+   "git_oid": "92f59dfe994efb343c482f7f93d96743afcce891"
+  },
+  {
+   "group": "supaug",
+   "file": "caltech101__supaug__SigLIP-B-16.npz",
+   "size": 166893280,
+   "sha256": "e5d70a5dd65f14acecee11f94e9821434967fe5ea1e641473fea43c49198e35e",
+   "git_oid": "5f0afa849a94595b5bc7fa4799133a4a78872f4d"
+  },
+  {
+   "group": "supaug",
+   "file": "caltech101__supaug__ViT-B-16.npz",
+   "size": 111269600,
+   "sha256": "bd5653f5f258be8272ab3dd1aff91f72b627041750a3db6535fb108d1743ae96",
+   "git_oid": "29e403fe41b0a53037adf2a9cf0a00e3c69b626c"
+  },
+  {
+   "group": "supaug",
+   "file": "caltech101__supaug__ViT-B-32.npz",
+   "size": 111269600,
+   "sha256": "e68f250a71d1e78dcd7e860901810736b58a47dd8cae8f29814063cf04337050",
+   "git_oid": "b6be17a61483cce6807f814939455e4b155d9a65"
+  },
+  {
+   "group": "supaug",
+   "file": "caltech101__supaug__ViT-L-14.npz",
+   "size": 166893280,
+   "sha256": "ed09a1a1ce8956ea8d40e92bef70ae86c9acc783ec5c33790b18a2769811a0bb",
+   "git_oid": "9b31368b1dc3218d21118640055d2161a269f06f"
+  },
+  {
+   "group": "supaug",
+   "file": "cars__supaug__RN50.npz",
+   "size": 604956864,
+   "sha256": "6b5ccbc2f549746375ad06a172756c13482eb7733fb74568e696988b06a62182",
+   "git_oid": "c273dd58eb293959e47482fbb11975999c811ff9"
+  },
+  {
+   "group": "supaug",
+   "file": "cars__supaug__SigLIP-B-16.npz",
+   "size": 453732544,
+   "sha256": "da2369d627eaed851d9e7ccea31f83d6b39524b44aef49ce6c9f7f87d69ebc33",
+   "git_oid": "b519fd0fa3a5b0b3a140f44d672e02c2ace2fd49"
+  },
+  {
+   "group": "supaug",
+   "file": "cars__supaug__ViT-B-16.npz",
+   "size": 302508224,
+   "sha256": "72010eb9d8fcd630381e8a7764fa4c6ce887e09071a7058c16968b2752ea374b",
+   "git_oid": "cb962aff91ed51a30432ab6a2e7fe8a77230009c"
+  },
+  {
+   "group": "supaug",
+   "file": "cars__supaug__ViT-B-32.npz",
+   "size": 302508224,
+   "sha256": "21408dec0ebdd63ada2fbdf4ca49f2bb9579b615d3084e78c231770c790c79d2",
+   "git_oid": "ba76a88a57050d80bf45276b23cb673c0b91df2d"
+  },
+  {
+   "group": "supaug",
+   "file": "cars__supaug__ViT-L-14.npz",
+   "size": 453732544,
+   "sha256": "0556fc2ffb286462c40837eee496f2fc6ccef1d72bf5b2f71d82d4640c126f6c",
+   "git_oid": "d281fddcd70250cdca1ec42d4cfce56cee10f9f8"
+  },
+  {
+   "group": "supaug",
+   "file": "dtd__supaug__RN50.npz",
+   "size": 142063664,
+   "sha256": "d40479240999544c38dde32dcc6a530349aa52d28e18dd6a0758939cb4d2d370",
+   "git_oid": "e1851300ee434b4637b9e192f5b21ad8a9fac164"
+  },
+  {
+   "group": "supaug",
+   "file": "dtd__supaug__SigLIP-B-16.npz",
+   "size": 106551344,
+   "sha256": "9de9aac3591b0e8e34ccf0bbb5332069e54452fbd569d7ddaabf038a5003cfcb",
+   "git_oid": "093604fd2bf6e605e886b19c9567c27429228d18"
+  },
+  {
+   "group": "supaug",
+   "file": "dtd__supaug__ViT-B-16.npz",
+   "size": 71039024,
+   "sha256": "be5e95b0dce1b705c6a97a9d756fe862688b33256f79f926404fb57fae76123e",
+   "git_oid": "a791825ce315b5f4aacbb0580617e659cef98d09"
+  },
+  {
+   "group": "supaug",
+   "file": "dtd__supaug__ViT-B-32.npz",
+   "size": 71039024,
+   "sha256": "337657bfa6b18a1e4581c6e7b7e3bde93e8ef5feaa1a868f840887481c9908cf",
+   "git_oid": "df500382c8b42a8866c3008c63ff8ee17a86d6c0"
+  },
+  {
+   "group": "supaug",
+   "file": "dtd__supaug__ViT-L-14.npz",
+   "size": 106551344,
+   "sha256": "8e3ff2410de0626598840976fe6e6f3972a41aa20c05a1dc251d5971fd44e12d",
+   "git_oid": "5461cf7ade143ddbbfee0b04e962d3f4d8df2068"
+  },
+  {
+   "group": "supaug",
+   "file": "eurosat__supaug__RN50.npz",
+   "size": 64395920,
+   "sha256": "9b69111230e3cd751f5f2016c50675783e859982a1989f094b9cad563a6719d8",
+   "git_oid": "14d60da3d6319c342b78801e7d205af20e6788d8"
+  },
+  {
+   "group": "supaug",
+   "file": "eurosat__supaug__SigLIP-B-16.npz",
+   "size": 48298640,
+   "sha256": "9b2fd44ad33f8ea111c216360b5779cfbe24fdd795ae0fd9ffb0cf9cf374d619",
+   "git_oid": "7ef74b586e3b4de9bdebebc36bb1b7fe82198ee9"
+  },
+  {
+   "group": "supaug",
+   "file": "eurosat__supaug__ViT-B-16.npz",
+   "size": 32201360,
+   "sha256": "2d5e880d0e74a7472e1ab3beba044c235765bb7a9405b066f6125704f8576434",
+   "git_oid": "14d2fa90207850001bb3beff152ebf386f2cd9e5"
+  },
+  {
+   "group": "supaug",
+   "file": "eurosat__supaug__ViT-B-32.npz",
+   "size": 32201360,
+   "sha256": "a3a7e538aeaaa7329c0fd507a8dfce70e8fcb986abdad382667b675548623f15",
+   "git_oid": "e54e3c127e3edc7041d9d6a8e3c2ab05cf39d110"
+  },
+  {
+   "group": "supaug",
+   "file": "eurosat__supaug__ViT-L-14.npz",
+   "size": 48298640,
+   "sha256": "d35e22a8ee74e8a66370fb9f054ef705165b645e1fb5929747c22293c8447a32",
+   "git_oid": "9e040a43e1d2cc15d144aaf9aea80675560c82fa"
+  },
+  {
+   "group": "supaug",
+   "file": "flowers__supaug__RN50.npz",
+   "size": 83567072,
+   "sha256": "5fd0123d784a425e10eb5d9a30f62bcb563745a3bb9b87645305307b54ee1752",
+   "git_oid": "aaed3c2c5bd3b514fb973d4989e6996c67c361db"
+  },
+  {
+   "group": "supaug",
+   "file": "flowers__supaug__SigLIP-B-16.npz",
+   "size": 62677472,
+   "sha256": "8d3ba3ecb98a836fbdbe9abd5b69478c0b2f99cdb99c9f7a1c8c18ba2a089de8",
+   "git_oid": "b284d7e41fe7e0f506fe7ced20b53f79d4341615"
+  },
+  {
+   "group": "supaug",
+   "file": "flowers__supaug__ViT-B-16.npz",
+   "size": 41787872,
+   "sha256": "b6c3ed0c4035454d0b96b654bb6df21a7f0d1626b70cf9718b045aa7abb8ee68",
+   "git_oid": "2ad6aba7d388ec41da8f136d4d0e49b86c7a744f"
+  },
+  {
+   "group": "supaug",
+   "file": "flowers__supaug__ViT-B-32.npz",
+   "size": 41787872,
+   "sha256": "1c57d459e045540c525892c63d8a80aeef43ad0e9bad0243bc7866d9eaf87e86",
+   "git_oid": "2994032b60e00c9f119433421419490d18241a96"
+  },
+  {
+   "group": "supaug",
+   "file": "flowers__supaug__ViT-L-14.npz",
+   "size": 62677472,
+   "sha256": "22afd8d64856399071c3b407c6adb07b90bf865d1208da3d993e9786d101ecc6",
+   "git_oid": "0885e7f22a4ffb198eb43f54e77253352642a2c3"
+  },
+  {
+   "group": "supaug",
+   "file": "food101__supaug__RN50.npz",
+   "size": 634123232,
+   "sha256": "f77d7bed53ae716cd056a1d53ba3ae58a4485fb6a585e6684f477406f8164162",
+   "git_oid": "0fab8f245b1a21f5a0d09d7e7470db2b638665b6"
+  },
+  {
+   "group": "supaug",
+   "file": "food101__supaug__SigLIP-B-16.npz",
+   "size": 475608032,
+   "sha256": "1b43bc9873ade6e55d959b2ee97bb12bd32c3307ad73cc17d9d596cf156809b9",
+   "git_oid": "483f5899d87f95b3d4bdc12d5394d6315b445760"
+  },
+  {
+   "group": "supaug",
+   "file": "food101__supaug__ViT-B-16.npz",
+   "size": 317092832,
+   "sha256": "a2c35003386ff3512c28e91a7a15619d48bfc35f21f5894791b3df51e6a2d1d0",
+   "git_oid": "2d73dd36aa59dce42ab8dc086ad713abe5b355f7"
+  },
+  {
+   "group": "supaug",
+   "file": "food101__supaug__ViT-B-32.npz",
+   "size": 317092832,
+   "sha256": "1133b8ddbcbd28cfbc1dadb48d13e171d3c4bf5294655e1a3278d7df185245fa",
+   "git_oid": "109bfaced74feccc212c6a8f272752c29890b4d9"
+  },
+  {
+   "group": "supaug",
+   "file": "food101__supaug__ViT-L-14.npz",
+   "size": 475608032,
+   "sha256": "e1aed9978295d7c695bd9ddfc17a9b090c5f25b739e03e8cc2c732ccdd9da324",
+   "git_oid": "4c6976113c0b8a23731f8f7cb39beac1133f582a"
+  },
+  {
+   "group": "supaug",
+   "file": "imagenet__supaug__RN50.npz",
+   "size": 2667822072,
+   "sha256": "e588a47d1e05a816a58a554327194bbe0f036c70108aeb152389c8c98deaf94b",
+   "git_oid": "bdb59d4fcd62700a4119a2f8c863ec477b2489c9"
+  },
+  {
+   "group": "supaug",
+   "file": "imagenet__supaug__SigLIP-B-16.npz",
+   "size": 2000931736,
+   "sha256": "30534721109f3c6851904e362b43b1474234ccca680c6fb3d92f8bb14e22cb15",
+   "git_oid": "65daa2ee04e9657804632fde04b772d912128e82"
+  },
+  {
+   "group": "supaug",
+   "file": "imagenet__supaug__ViT-B-16.npz",
+   "size": 1334041496,
+   "sha256": "f67bbb5f1a7845e0711f4ba50886f70a0aaaa4d007232fc5ce39b70decfa5044",
+   "git_oid": "7986e882b6ef6b806daddf522a6dfbf734e98a46"
+  },
+  {
+   "group": "supaug",
+   "file": "imagenet__supaug__ViT-B-32.npz",
+   "size": 1334041496,
+   "sha256": "4d895da9b797194f21724cbf1d7815a69e31ae914cb6a948f00ae7d448f72d6c",
+   "git_oid": "3a31b3f423d133bb79e69814cbeacbc6b3caf85c"
+  },
+  {
+   "group": "supaug",
+   "file": "imagenet__supaug__ViT-L-14.npz",
+   "size": 2000931736,
+   "sha256": "613789fe220e18a785c847fac54a5556e85cef7a5531589c6723a817fa9bb9b7",
+   "git_oid": "3b2cac949a6c497e3e91776cba806b12eb62ede5"
+  },
+  {
+   "group": "supaug",
+   "file": "pets__supaug__RN50.npz",
+   "size": 161972168,
+   "sha256": "75c8c5789fad83a7e15cf8a3f3fcd434be6806f6c784ad45d017e4ef4e5fedf4",
+   "git_oid": "a6b4ae32a454c2bcec5f66fa21ef2d8c2753b095"
+  },
+  {
+   "group": "supaug",
+   "file": "pets__supaug__SigLIP-B-16.npz",
+   "size": 121483208,
+   "sha256": "c8901fdbfffc5a595e36d4a6c5ec805200a9210947bf12f5b2db380416e0b218",
+   "git_oid": "ea8338d8d3bbada80a39c7e333582f691ba314f7"
+  },
+  {
+   "group": "supaug",
+   "file": "pets__supaug__ViT-B-16.npz",
+   "size": 80994248,
+   "sha256": "24a8b2b62d679383a21dd3273ac027a2afb09396c1a2e7781771b042f01dbd56",
+   "git_oid": "a44c2896d83672e3ba5d6f124dc9deb3dbd77eca"
+  },
+  {
+   "group": "supaug",
+   "file": "pets__supaug__ViT-B-32.npz",
+   "size": 80994248,
+   "sha256": "e3bd597d3b68a5a2458f65f951f92b573348f5796e2c8c8b0b98ab13d6a40f94",
+   "git_oid": "27a646239f048c9f9a742261949022987070841a"
+  },
+  {
+   "group": "supaug",
+   "file": "pets__supaug__ViT-L-14.npz",
+   "size": 121483208,
+   "sha256": "c5f55a7b29c5b8c16a335a5717a05eb64c65a38f1e2e98e4de70164bbb2befd5",
+   "git_oid": "728a77ab251ea0333b8eee4fcab175af7b371b74"
+  },
+  {
+   "group": "supaug",
+   "file": "sun397__supaug__RN50.npz",
+   "size": 2031732984,
+   "sha256": "cd610e9152fda5ce5580d690d15c20a2f72fb9a69235e10fe81f190c665589b0",
+   "git_oid": "27a0cfa578bc57a7ebcd463a305311ca633d0c3b"
+  },
+  {
+   "group": "supaug",
+   "file": "sun397__supaug__SigLIP-B-16.npz",
+   "size": 1523849464,
+   "sha256": "845b03891a1d6b46d5ad5852a36c75fc284421cb73a0eee9cb33c893be24bc8a",
+   "git_oid": "13d4dd66a7047c61d9143576ba26415d7bda8b5a"
+  },
+  {
+   "group": "supaug",
+   "file": "sun397__supaug__ViT-B-16.npz",
+   "size": 1015965944,
+   "sha256": "b0c7d93b019d4343ae09927c7d462341a95757762279df30fd8bcbe045872e50",
+   "git_oid": "3b28ddc0808cd671465a30efb4f1ae6c6ea9e43c"
+  },
+  {
+   "group": "supaug",
+   "file": "sun397__supaug__ViT-B-32.npz",
+   "size": 1015965944,
+   "sha256": "16920ff480c34253b55fe928becdaf1e9edab19fd120be0b0e4ba85ae0ac805d",
+   "git_oid": "5b59104b14c2f2fc37bdcd28af81232d506d4d1a"
+  },
+  {
+   "group": "supaug",
+   "file": "sun397__supaug__ViT-L-14.npz",
+   "size": 1523849464,
+   "sha256": "869dc4c357dacf624c773e103b87b245fef1906582c57abcd413387505efb4f1",
+   "git_oid": "c4cb6d583182027c4c53d35cfcd092b37c30e5d7"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+Namespace(draws=64, histories=16, datasets=['cars', 'food101'], nets=['ViT-B-16'], groups=['feats_coop'], heads=['visual', 'blend', 'ridge', 'tip'], ks=None, device='cuda', out=PosixPath('/home/saining/icme2027/cache/runs'))
+feats_coop--cars--ViT-B-16--1-- 2.95 s 3 s total
+feats_coop--cars--ViT-B-16--2-- 2.73 s 6 s total
+feats_coop--cars--ViT-B-16--4-- 2.82 s 9 s total
+feats_coop--cars--ViT-B-16--8-- 2.74 s 11 s total
+feats_coop--food101--ViT-B-16--1-- 6.13 s 18 s total
+feats_coop--food101--ViT-B-16--2-- 5.93 s 24 s total
+feats_coop--food101--ViT-B-16--4-- 6.02 s 30 s total
+feats_coop--food101--ViT-B-16--8-- 5.75 s 35 s total

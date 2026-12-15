@@ -1,0 +1,119 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{yan}
+\citation{launch}
+\citation{yan}
+\citation{prob}
+\citation{bcwi}
+\citation{margin}
+\citation{proto}
+\citation{ridge}
+\citation{clip}
+\citation{tip}
+\citation{gda}
+\citation{closer}
+\citation{kravets}
+\citation{li}
+\citation{cache}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\def\@LN@column{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Four possible histories (rows) for the same enlarged training set, evaluated on five images (columns). Filled circles are correct. In this illustration, a shared update at 60\% accuracy must lose at least two of the ten old successes. An update that knows the history can reach the same accuracy with no losses.}}{1}{figure.1}\protected@file@percent }
+\newlabel{fig:toy}{{1}{1}{Four possible histories (rows) for the same enlarged training set, evaluated on five images (columns). Filled circles are correct. In this illustration, a shared update at 60\% accuracy must lose at least two of the ten old successes. An update that knows the history can reach the same accuracy with no losses}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{1}{section.2}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {3}What can an update preserve?}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}A fixed set with several possible histories}{2}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:p}{{1}{2}{A fixed set with several possible histories}{equation.1}{}}
+\newlabel{eq:net}{{3}{2}{A fixed set with several possible histories}{equation.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}A lower bound at fixed accuracy}{2}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:bound}{{4}{2}{A lower bound at fixed accuracy}{equation.4}{}}
+\newlabel{eq:dual}{{5}{2}{A lower bound at fixed accuracy}{equation.5}{}}
+\def\@LN@column{2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}A control with identical accuracy}{2}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:cov}{{8}{2}{A control with identical accuracy}{equation.8}{}}
+\newlabel{eq:two}{{9}{2}{A control with identical accuracy}{equation.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}How much can matching help?}{2}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:ceiling}{{10}{2}{How much can matching help?}{equation.10}{}}
+\newlabel{eq:twohist}{{11}{2}{How much can matching help?}{equation.11}{}}
+\citation{li,cache}
+\citation{dtd}
+\citation{eurosat}
+\citation{flowers}
+\citation{pets}
+\citation{aircraft}
+\citation{caltech}
+\citation{cars}
+\citation{food}
+\citation{clip}
+\citation{siglip}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental design}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Data and classifier families}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Sampling, updating and reporting}{3}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:mix}{{14}{3}{Sampling, updating and reporting}{equation.14}{}}
+\def\@LN@column{2}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Shot doubling with a full refit. Old and new are accuracies. $P$ and $N$ count fixes and losses. $N_{\mathrm  {ind}}$ uses different draws. $L$ matches the new accuracy. All entries are percentages.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:stage}{{1}{3}{Shot doubling with a full refit. Old and new are accuracies. $P$ and $N$ count fixes and losses. $N_{\indep }$ uses different draws. $L$ matches the new accuracy. All entries are percentages}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Matching the old classifier at each interpolation weight. Accuracy and flip rates are in percent. $I=N_{\mathrm  {swap}}-N_{\mathrm  {match}}$ measures the effect of matching. $B=L-N_{\mathrm  {match}}$ measures the advantage over the bound. Both differences are in pp.}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:w}{{2}{3}{Matching the old classifier at each interpolation weight. Accuracy and flip rates are in percent. $I=N_{\sw }-N_{\mat }$ measures the effect of matching. $B=L-N_{\mat }$ measures the advantage over the bound. Both differences are in pp}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{3}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Replacing earlier examples inflates regression}{3}{subsection.5.1}\protected@file@percent }
+\citation{dino}
+\citation{tip}
+\citation{gda}
+\citation{coop,cache}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces At $\lambda =0.25$, each row compares the same updated classifiers against their own predecessors and against randomly paired predecessors from the same enlarged set. Vertical marks show the optimistic bound at that accuracy.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:sets}{{2}{4}{At $\lambda =0.25$, each row compares the same updated classifiers against their own predecessors and against randomly paired predecessors from the same enlarged set. Vertical marks show the optimistic bound at that accuracy}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}The identity of the predecessor matters}{4}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Which classifiers benefit?}{4}{subsection.5.3}\protected@file@percent }
+\def\@LN@column{2}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Each marker averages 64 draws for one setting at $\lambda =0.25$. Points below the diagonal have fewer regressions than any history-blind update matching the accuracy of each draw. The four exceptions are text-prior ridge classifiers on Flowers.}}{4}{figure.3}\protected@file@percent }
+\newlabel{fig:bound}{{3}{4}{Each marker averages 64 draws for one setting at $\lambda =0.25$. Points below the diagonal have fewer regressions than any history-blind update matching the accuracy of each draw. The four exceptions are text-prior ridge classifiers on Flowers}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Breakdowns and controls. The first five rows summarize the primary settings in two ways. $M$ counts settings, $\Delta $ is the refit gain, $N$ its flip rate and $d$ the accuracy cost of interpolation. The last three columns use $\lambda =0.25$.}}{4}{table.3}\protected@file@percent }
+\newlabel{tab:checks}{{3}{4}{Breakdowns and controls. The first five rows summarize the primary settings in two ways. $M$ counts settings, $\Delta $ is the refit gain, $N$ its flip rate and $d$ the accuracy cost of interpolation. The last three columns use $\lambda =0.25$}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Are regressions merely postponed?}{4}{subsection.5.4}\protected@file@percent }
+\citation{cache}
+\bibstyle{IEEEtran}
+\bibdata{refs}
+\bibcite{yan}{1}
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Three successive releases with identical initial and final models. Mid is mean accuracy at two and four shots. The next three columns and their sum count negative flips per 100 images. Excess subtracts the endpoint losses of 3.69 per 100.}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:path}{{4}{5}{Three successive releases with identical initial and final models. Mid is mean accuracy at two and four shots. The next three columns and their sum count negative flips per 100 images. Excess subtracts the endpoint losses of 3.69 per 100}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Simulated annotation policies on CLIP B/16. With probability $\rho $ per class the high- or low-margin half comes first. Old is predecessor accuracy. $I$ and $B$ are as in Table~\ref {tab:w}. $V$ bounds the pairing effect. All values except $\rho $ are on a 0--100 scale, and $\lambda =0.25$.}}{5}{table.5}\protected@file@percent }
+\newlabel{tab:arrival}{{5}{5}{Simulated annotation policies on CLIP B/16. With probability $\rho $ per class the high- or low-margin half comes first. Old is predecessor accuracy. $I$ and $B$ are as in Table~\ref {tab:w}. $V$ bounds the pairing effect. All values except $\rho $ are on a 0--100 scale, and $\lambda =0.25$}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}What if the annotation order is predictable?}{5}{subsection.5.5}\protected@file@percent }
+\def\@LN@column{2}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and limitations}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{5}{section.7}\protected@file@percent }
+\bibcite{launch}{2}
+\bibcite{prob}{3}
+\bibcite{bcwi}{4}
+\bibcite{margin}{5}
+\bibcite{proto}{6}
+\bibcite{ridge}{7}
+\bibcite{clip}{8}
+\bibcite{tip}{9}
+\bibcite{gda}{10}
+\bibcite{closer}{11}
+\bibcite{kravets}{12}
+\bibcite{li}{13}
+\bibcite{cache}{14}
+\bibcite{dtd}{15}
+\bibcite{eurosat}{16}
+\bibcite{flowers}{17}
+\bibcite{pets}{18}
+\bibcite{aircraft}{19}
+\bibcite{caltech}{20}
+\bibcite{cars}{21}
+\bibcite{food}{22}
+\bibcite{siglip}{23}
+\bibcite{dino}{24}
+\bibcite{coop}{25}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{References}{6}{section*.2}\protected@file@percent }
+\def\@LN@column{2}
+\gdef \@abspage@last{6}

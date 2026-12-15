@@ -1,0 +1,34 @@
+ViT-B-16 dtd
+ViT-B-16 eurosat
+ViT-B-16 flowers
+ViT-B-16 pets
+ViT-B-16 aircraft
+ViT-B-16 caltech101
+ViT-B-16 cars
+ViT-B-16 food101
+ViT-L-14 dtd
+ViT-L-14 eurosat
+ViT-L-14 flowers
+ViT-L-14 pets
+ViT-L-14 aircraft
+ViT-L-14 caltech101
+ViT-L-14 cars
+ViT-L-14 food101
+SigLIP2-B-16 dtd
+SigLIP2-B-16 eurosat
+SigLIP2-B-16 flowers
+SigLIP2-B-16 pets
+SigLIP2-B-16 aircraft
+SigLIP2-B-16 caltech101
+SigLIP2-B-16 cars
+SigLIP2-B-16 food101
+              draw      a1      a2      a4      a8    n12    n24    n48   total  direct  excess  intermediate
+head  weight                                                                                                 
+blend 0       31.5  66.650  74.249  78.505  80.938  3.783  3.124  2.539   9.446   3.432   6.013        76.377
+      10      31.5  66.650  74.031  78.400  80.938  3.163  2.654  2.555   8.372   3.432   4.940        76.216
+      25      31.5  66.650  73.400  77.981  80.938  2.373  2.040  2.642   7.055   3.432   3.622        75.691
+      50      31.5  66.650  71.674  76.239  80.938  1.341  1.159  2.946   5.447   3.432   2.014        73.956
+ridge 0       31.5  70.623  73.799  77.289  80.564  4.335  3.475  2.724  10.534   3.955   6.578        75.544
+      10      31.5  70.623  73.892  77.323  80.564  3.857  3.143  2.749   9.749   3.955   5.794        75.608
+      25      31.5  70.623  73.903  77.308  80.564  3.147  2.678  2.829   8.654   3.955   4.699        75.605
+      50      31.5  70.623  73.502  76.945  80.564  2.010  1.889  3.074   6.972   3.955   3.017        75.224

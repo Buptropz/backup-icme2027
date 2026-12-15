@@ -1,0 +1,529 @@
+          Which Shots Came First? Measuring the Value of History
+                     in Few-Shot Image Classification
+                                                         Anonymous ICME Submission
+
+                                           Author names and affiliations withheld for review
+
+ 1                               Abstract                                            Old models            Shared update            Uses history
+                                                                                      50% correct             60% correct           60% correct
+ 2      A photo classifier can gain accuracy while losing previously
+ 3   correct tags. How much does it help to know which images            A
+ 4   trained the deployed classifier? We hold the enlarged support       B
+ 5   set fixed and vary which half arrived first. We derive a lower      C
+ 6   bound on negative flips for updates that ignore this history and
+                                                                         D
+ 7   construct a control that shuffles histories at identical accuracy.
+                                                                             1 2 3 4 5                 1 2 3 4 5                1 2 3 4 5
+ 8   Across eight datasets, three vision–language encoders and two
+ 9   classifiers, doubling the shots fixes 7.39% of predictions and          Correct                Wrong                 New error
+10   introduces errors on 3.34%. Giving the previous classifier one
+11   quarter of the score reduces regressions to 2.31%, versus 3.43% Fig. 1: Four possible histories (rows) for the same enlarged training set,
+12   after shuffling and a 2.96% lower bound without history. The evaluated on five images (columns). Filled circles are correct. In this illustration,
+                                                                        a shared update at 60% accuracy must lose at least two of the ten old successes.
+13   benefit of matching shrinks when arrival order is predictable. An      update that knows the history can reach the same accuracy with no losses.
+14   Over three updates with identical endpoints, retaining history
+15   reduces cumulative regressions from 9.99 to 7.85 per hundred of updated models paired independently with the predecessors.                            45
+16   images.                                                            This comparison preserves the distribution of predictions on                       46
+
+                                                                        every image. It separates the value of matching a particular                       47
+
+17   1. Introduction                                                    model from the general effect of averaging scores.                                 48
+
+
+18   A curator labels four images of each aircraft type. A few-            The distinction matters in practice. Across 144 settings, the                   49
+
+
+19   shot classifier uses those examples to tag an archive. The         enlarged   classifier improves accuracy in every setting. Indepen-                 50
+
+
+20   curator then supplies four more examples per type. Two teams       dent   sampling     nevertheless gives almost twice the measured                   51
+
+
+21   rebuilding the classifier can now have the same eight images       regression   rate  of nested sampling. A simple interpolation with                 52
+
+
+22   and labels, yet disagree about what constitutes a successful       the  previous   classifier falls below the matched-accuracy bound                  53
+
+
+23   update. Each team may have deployed a different four-shot          in  140  settings.   We   examine     the four exceptions, the cost in             54
+
+
+24   classifier. An image that one team needs to protect may already    accuracy    and   the  possibility   that interpolation merely delays              55
+
+
+25   have been misclassified by the other.                              mistakes    until  the next   release.                                             56
+
+
+26      A change from correct to incorrect is a negative flip [1]. Its
+27   frequency depends on the relationship between two predictions. 2. Related work                                                                        57
+
+
+28   Standard few-shot accuracy curves summarize each training Predictive stability. Prediction churn measures changes be-                                 58
+
+29   budget separately. Even perfect knowledge of both accuracies tween model releases [2]. Positive-congruent training uses                               59
+
+30   leaves open which tags were lost. Sampling the two training focal distillation to retain earlier correct decisions [1]. Related                       60
+
+31   sets independently introduces a second ambiguity. An apparent work studies probabilistic updates over multiple steps [3],                             61
+
+32   regression can reflect the removal of an earlier example even weight interpolation after training data change [4], and margin                         62
+
+33   though the intended update only adds examples.                     preservation [5]. We use interpolation as a probe of information                   63
+
+34      We ask how much of the regression rate follows from available at update time. Our question concerns the best                                       64
+
+35   discarding the identity of the original training set. Figure 1 regression rate that could be attained after removing the link to                      65
+
+36   shows why even an ideal classifier at a given accuracy can the deployed classifier. A comparison with a single retrained                              66
+
+37   face a constraint. If one update must work for every history, its baseline cannot establish this limit.                                               67
+
+38   errors must fall somewhere. The most favorable placement is           Few-shot image classification. Class prototypes [6] and                         68
+
+39   on images that few earlier classifiers got right. This observation closed-form linear solvers [7] make it possible to evaluate many                   69
+
+40   gives a lower bound that even a hypothetical update with access small labeled sets. CLIP [8] adds a text classifier that can be                       70
+
+41   to test labels must respect when it cannot distinguish histories. combined with a visual cache [9] or a discriminant rule [10].                       71
+
+42      We test the bound by fitting multiple possible predecessors Prior evaluations have examined extra validation labels [11],                          72
+
+43   of the same enlarged classifier. We then compare an update possible exposure to benchmark images during pretraining [12],                             73
+
+44   that uses its own predecessor with exactly the same collection and the value of optimizing the image–text mixture [13]. We                            74
+ 75   use released features from the latter study [14] to investigate a  (0 + 1/2)/5 = 10% negative flips. Attainment can require                  116
+
+ 76   different mixture, between earlier and later classifiers. We hold  knowledge of the true labels. The bound therefore gives an                117
+
+ 77   the encoder, class vocabulary and test images fixed across an      optimistic reference for a classifier without history. A result           118
+
+ 78   update.                                                            above it leaves the necessity of history unresolved.                      119
+
+                                                                            What is matched? We normally match accuracy separately                 120
+
+ 79   3. What can an update preserve?                                    for each U and then average. A system constrained only by                 121
+
+
+ 80   3.1. A fixed set with several possible histories                   overall accuracy could redistribute its errors across sets. Using         122
+
+                                                                         the same t in (5) for all sets gives a weaker bound valid for             123
+ 81   Let U contain 2k labeled images per class, and let Sh contain k that overall constraint. We report t = 1/2 as a check. For fixed             124
+ 82   per class drawn from U . History h means that Sh arrived first. t, concavity of min(p, t) also implies that estimating p with                125
+ 83   We consider a uniform distribution over H possible histories a random panel lowers this bound in expectation relative to                     126
+ 84   for this same U . The earlier classifier fh is fitted only on Sh . averaging over all possible histories.                                    127
+ 85   For test image xi with label yi , define
+                                                                         3.3. A control with identical accuracy                                    128
+                                            pi = H −1 h zhi .
+                                                        ∑︁
+               zhi = 1{fh (xi ) = yi },                             (1)
+                                                                         An update that uses history may beat LU (a) by making its                 129
+
+ 86   Thus pi is the fraction of predecessors that classify image i errors on different images for different predecessors. For each                130
+
+ 87   correctly. The updated classifier has correctness indicator vhi , h, draw h′ independently and uniformly from the same panel,                131
+
+ 88   with qi = Eh [vhi ]. Randomized classifiers are allowed, with allowing h′ = h. Score the old model from h against the                        132
+
+ 89   their randomness included in the expectation. Throughout this updated model from h′ . Averaging all H 2 pairs gives                          133
+
+ 90   section, Ei averages uniformly over the n test images. The
+                                                                                     Nswap = Ei,h,h′ [zhi (1 − vh′ i )] = Ei [pi (1 − qi )],
+ 91   updated accuracy a, negative flip rate N and positive flip rate
+                                                                                                                                          (7)
+ 92   P satisfy
+                                        [︁           ]︁                    Nswap − Nmatch = Ei Covh (zhi , vhi ).                         (8)
+              a = Ei qi ,   N = Eh,i zhi (1 − vhi ) ,               (2)
+                       [︁            ]︁                                  Here Nmatch uses the actual pairs. The control has identical              134
+             P = Eh,i (1 − zhi )vhi ,       P − N = a − Ei pi . (3)
+                                                                         per-image updated accuracy qi and identical old accuracy pi . It          135
+
+ 93   Both rates use all test images as the denominator. A wrong uses each updated prediction equally often. The right side of (8)                 136
+
+ 94   label changing to another wrong label contributes to neither.      thus measures how closely new successes track the particular              137
+
+                                                                         old successes on the same image. The stronger comparison is               138
+ 95   3.2. A lower bound at fixed accuracy
+ 96   Call an update history-blind if, conditional on U and the           LU (a)−Nmatch = (Nswap −Nmatch )−(Nswap −LU (a)). (9)
+ 97   test image, its prediction distribution is independent of which      The second term is nonnegative. A positive covariance alone             139
+ 98   history was deployed. It may use all the images in U , arbitrary     need not suffice to beat the best possible placement of errors          140
+ 99   side information independent of the selected history, and even       without history.                                                        141
+100   the collection of potential predecessors without the identity of
+101   the selected one. Such an update has N = Ei [pi (1 − qi )].          3.4. How much can matching help?                                        142
+
+102      Proposition 1. For a given U and panel of histories, every        For each image the joint success probability is at most                 143
+
+103   history-blind update of accuracy a satisfies                         min(pi , qi ). Writing I = Nswap − Nmatch gives a second                144
+
+                                                                           limit,                                                                  145
+               N ≥ LU (a) = min Ei [pi (1 − bi )]                    (4)
+                                 0≤bi ≤1
+                                 Ei bi =a                                           I ≤ Ei [min(pi , qi ) − pi qi ] ≤ Ei [pi (1 − pi )] .   (10)
+                                                                                                                      ⏞       ⏟⏟      ⏞
+                              = max {Ei min(pi , t) − ta} .          (5)                                                     VU
+                                 0≤t≤1
+
+104   The bound is sharp over arbitrary image-wise probabilities of        The last inequality holds because the middle expression for a           146
+
+
+105   correctness.                                                         fixed pi peaks at qi = pi . Thus disagreement about correctness         147
+
+
+106      Proof. Moving an amount of error probability from a larger        between plausible predecessors limits the value of matching.            148
+
+
+107   pi to a smaller one cannot increase the objective. Sort the          If they all get a query wrong, they might disagree on its class,        149
+
+
+108   pi from smallest to largest and allocate n(1 − a) errors in          yet no update can lose an old success there. Copying the                150
+
+
+109   this order, splitting the last error if necessary. This assignment   predecessor attains the upper limit but forfeits all gains. The         151
+
+
+110   attains the minimum. For any t, the pointwise inequality             limit is useful for diagnosing the protocol even before fitting         152
+
+                                                                           the updated models.                                                     153
+
+                      pi (1 − bi ) ≥ min(pi , t) − tbi               (6)      With only two histories there is also a direct link to the lower     154
+
+                                                                           bound. Let D be the fraction of test images on which exactly            155
+111   holds by considering pi ≤ t and pi > t. Taking t at the
+                                                                           one predecessor is correct and δ = a − Ei pi . The only possible        156
+112   boundary of the sorted allocation gives equality after averaging,
+                                                                           values of pi are 0, 1/2, 1, so the maximum in (5) occurs at             157
+113   proving (5). At a = 0 or 1, take t = 1 or 0, respectively. □
+                                                                           one of those three values. Substituting gives                           158
+114     For Fig. 1, the sorted fractions are 0, 1/2, 1/2, 3/4, 3/4. With
+115   two errors out of five, even the best common allocation incurs                     LU (a) = max{0, −δ, D/4 − δ/2}.                    (11)
+159   Even a more accurate shared classifier must lose some old           Table 1: Shot doubling with a full refit. Old and new are accuracies. P and N
+160   successes whenever its gain is less than half the disagreement      count fixes and losses. Nind uses different draws. L matches the new accuracy.
+                                                                          All entries are percentages.
+161   rate.
+                                                                                        Shots         Old   New    P      N Nind        L
+162   4. Experimental design                                                            1 → 2 68.50 73.91 9.45 4.04              8.10 3.16
+                                                                                        2 → 4 73.94 77.85 7.23 3.33              6.49 2.93
+163   4.1. Data and classifier families                                                 4 → 8 77.92 80.77 5.50 2.65              4.97 2.42
+164   We use the frozen image and text embeddings from the public                       Mean      73.46 77.51 7.39 3.34          6.52 2.84
+165   CLIPBench-Blending release [13], [14]. We include the eight
+166   datasets in its main feature collection with separate training      Table 2: Matching the old classifier at each interpolation weight. Accuracy
+167   and test arrays. These cover textures (DTD [15]), satellite         and flip rates are in percent. I = Nswap − Nmatch measures the effect of
+168   scenes (EuroSAT [16]), flowers [17], pets [18], aircraft [19],      matching. B = L − Nmatch measures the advantage over the bound. Both
+                                                                          differences are in pp.
+169   general objects (Caltech-101 [20]), cars [21] and food [22].
+170   The Caltech array includes the background class. We exclude                        λ      Acc. Nmatch Nswap           L       I    B
+171   test rows whose raw embedding is byte-identical to a training                       0   77.51         3.34   3.34   2.84   0.00 -0.50
+                                                                                       0.10   77.46         2.91   3.33   2.86   0.42 -0.05
+172   row under any audited encoder. This removes 44 of 59,807 test                    0.25   77.24         2.31   3.43   2.96   1.12 0.65
+173   rows. We keep the same remaining rows for all encoders. The                      0.50   76.47         1.42   3.90   3.32   2.49 1.90
+174   filter cannot detect all near-duplicates or pretraining overlap.
+175       The main comparison uses CLIP ViT-B/16 and ViT-L/14 [8]
+176   and SigLIP 2 B/16 [23]. All image vectors and dataset-specific      the same setting. The resulting Nind measures replacement of                     206
+
+
+177   text vectors (the released ds prompts) have unit norm. For          the support set. Two independent sets can overlap by chance.                     207
+
+
+178   text vectors tc , class means µc , and an image vector x, the       In contrast, the shuffled control in (8) always uses the same                    208
+
+
+179   prototype blend scores class c by                                   enlarged set.                                                                    209
+
+                                                                             Each setting is a dataset, encoder, classifier and shot                       210
+                       sc (x) = x⊤ (tc + µc /∥µc ∥2 ).            (12)    transition. We average over test rows within a dataset, then over                211
+
+
+180
+                                                              ⊤
+      Our second classifier, text-prior ridge, uses s(x) = W x. Let       histories and draws, then equally over the 8 × 3 × 2 × 3 = 144                   212
+
+
+181   X contain support images as rows, Y their one-hot labels and        settings. We give 95% percentile intervals from 100,000 paired                   213
+
+
+182   T text vectors as columns. We solve                                 resamples of the eight datasets, preserving all settings within                  214
+
+                                                                          each dataset. These intervals describe sensitivity to benchmark                  215
+
+                    min ∥XW − Y ∥2F + ∥W − T ∥2F .                (13)    composition. We separately estimate Monte Carlo error across                     216
+                     W
+                                                                          the 64 draws, grouping classifiers and encoders sharing a split.                 217
+183   We use a sum of squared errors so the relative strength of the      The supplement provides data counts, formulas for the controls                   218
+184   prior decreases with the number of examples. No extra labels        and per-setting records.                                                         219
+185   are used to tune either rule.
+186   4.2. Sampling, updating and reporting
+187   We draw 64 independent sets U for every dataset and k ∈
+                                                                          5. Results                                                                       220
+
+
+188   {1, 2, 4}. Each draw samples 2k distinct training examples          5.1. Replacing earlier examples inflates regression                              221
+189   uniformly within each class. The smallest training pool has
+190   ten examples per class. For each U , we make eight random           Table 1 shows an average gain of 4.05 percentage points (pp),                    222
+
+191   balanced splits, drawing the partition independently for each       comprising 7.39% fixes and 3.34% new mistakes. The latter rate                   223
+
+192   class. Both halves of each split serve as possible old supports,    exceeds the net gain in 56 of 144 settings. The two quantities                   224
+
+193   giving H = 16. Every support image is therefore included in         become close at four to eight shots, where 5.50% of predictions                  225
+
+194   exactly eight histories. We share the indices across encoders       improve and 2.65% regress. Nearly half of the corrections are                    226
+
+195   and classifiers.                                                    offset by new mistakes.                                                          227
+
+196      Let sU score a classifier refitted on U . For a predecessor h       Independent pairing preserves both endpoint accuracies                        228
+
+197   with scores sh , the updated scores are                             exactly but raises N from 3.34% to 6.52%. The 3.18 pp increase                   229
+
+                                                                          has a dataset resampling interval of [2.15, 4.16] and is positive                230
+        sh,λ = (1 − λ)sU + λsh ,      λ ∈ {0, 0.10, 0.25, 0.50}. (14)
+                                                                          in all 144 settings. Since P − N is fixed, the same increase                     231
+
+198   We use the top scoring class. For both main classifiers this is     occurs in apparent fixes. For a growing collection, independent                  232
+
+199   equivalent to interpolating linear weights. The reference λ = 0     pairing would overstate how many old successes an update                         233
+
+200   uses only U . We report the entire grid and examine λ = 0.25        puts at risk.                                                                    234
+
+201   in detail as a moderate weight. The weights are shared across          How much room does the full refit leave for a better update                   235
+
+202   datasets.                                                           without history? Its bound averages 2.84%, or 85% of its                         236
+
+203      We also estimate what happens if the two budgets are             observed negative flip rate. At the same accuracy for each                       237
+
+204   sampled independently. For each earlier classifier in draw r,       enlarged set, even a label-informed reallocation of errors that                  238
+
+205   we pair it with the full refit from each of the 63 other draws at   ignores history could save at most 0.50 pp on average.                           239
+                         Matched         Lower bound          Shuffled                                                             Prototype blend
+                                                                                                                           6
+
+
+
+
+                                                                                         Negative flips with history (%)
+          Aircraft                                                                                                                 Text-prior ridge
+             DTD
+        EuroSAT                                                                                                            4
+             Cars
+             Pets
+             Food                                                                                                          2
+          Caltech
+          Flowers                                                                                                                                              140 of 144 below
+                                                                                                                                                                   the diagonal
+                     0      1          2        3        4       5          6                                              0
+                                Negative flips at equal accuracy (%)                                                           0            2                4               6
+                                                                                                                                         Lower bound without history (%)
+
+      Fig. 2: At λ = 0.25, each row compares the same updated classifiers against
+      their own predecessors and against randomly paired predecessors from the        Fig. 3: Each marker averages 64 draws for one setting at λ = 0.25. Points
+      same enlarged set. Vertical marks show the optimistic bound at that accuracy.   below the diagonal have fewer regressions than any history-blind update
+                                                                                      matching the accuracy of each draw. The four exceptions are text-prior ridge
+                                                                                      classifiers on Flowers.
+240   5.2. The identity of the predecessor matters
+241   At λ = 0.25, interpolation reduces N from 3.34% to 2.31%, Table            3: Breakdowns and controls. The first five rows summarize the primary
+                                                                          settings in two ways. M counts settings, ∆ is the refit gain, N its flip rate and
+242   a 31% relative reduction. It also lowers accuracy by 0.27 pp d the accuracy cost of interpolation. The last three columns use λ = 0.25.
+243   [0.18, 0.36] compared with the full refit. The equal-accuracy                    Group       M      ∆      N        d Nmatch         B
+244   control in Table 2 separates this cost from the value of
+                                                                                       Blend       72 4.77 3.17 0.51              2.06 0.79
+245   knowing the predecessor. Pairing an interpolated classifier                      Ridge       72 3.34 3.51 0.03              2.55 0.51
+246   with an independently selected history raises N to 3.43%.                        CLIP B/16 48 4.56 3.91 0.30                2.70 0.71
+247   The difference of 1.12 pp [0.77, 1.46] comes entirely from the                   CLIP  L/14  48   3.93   3.21   0.26        2.22 0.62
+                                                                                       SigLIP 2    48 3.67 2.91 0.24              2.01 0.61
+248   pairing. It is positive in all settings. The effect is largest on                Vision (VL) 72 8.16 4.01 0.92              2.51 0.92
+249   aircraft and smallest on flowers (Fig. 2).                                       DINOv2      24 5.15 3.66 0.64              2.43 0.92
+                                                                                       Tip         24 1.05 0.38 0.23              0.28 -0.12
+250      The lower bound at the interpolated accuracy is 2.96%. The                    GDA         16 8.37 3.24 2.11              1.41 2.04
+251   matched update improves on this by 0.65 pp [0.43, 0.85]. In                      CoOp splits 64 3.99 3.44 0.25              2.38 0.67
+252   the decomposition of (9), about 0.47 pp of the 1.12 pp pairing
+253   effect could in principle be recovered by placing mistakes better
+                                                                              We test two additional rules on CLIP B/16 with a single                                             276
+254   without history. The remaining difference requires information
+                                                                          view per image. A fixed Tip-Adapter [9] with unit cache weight                                          277
+255   about the deployed predecessor under our protocol. A common
+                                                                          and sharpness changes few predictions and has B = −0.12 pp.                                             278
+256   threshold t = 1/2 still gives a 0.61 pp advantage [0.39, 0.80]
+                                                                          A Gaussian discriminant rule [10] with unit visual weight has                                           279
+257   when only average accuracy is matched. The Monte Carlo
+                                                                          B = 2.04 pp but loses 2.11 pp of accuracy. We use k = 2, 4                                              280
+258   standard errors for I and B are both below 0.004 pp.
+                                                                          for this rule because a single example gives zero within-class                                          281
+259      Figure 3 locates the exceptions. Three come from one to
+                                                                          scatter. These are controls for sensitivity to the update rule.                                         282
+260   two shots on Flowers, one per encoder. The fourth uses two
+                                                                          Their settings omit the validation searches and augmentation                                            283
+261   to four shots with CLIP B/16. On Flowers, the average full
+                                                                          used in tuned implementations.                                                                          284
+262   refit loses just 0.93% of test predictions, leaving little room for
+                                                                              Splits and panel size. On the alternative CoOp-style                                                285
+263   improvement. The largest shortfall against the bound is 0.75 pp
+                                                                          splits [14], [25], CLIP B/16 with the two main rules gives                                              286
+264   on the one-shot CLIP B/16 ridge update. A positive pairing
+                                                                          B = 0.67 pp over four transitions ending at 16 shots.                                                   287
+265   effect can coexist with room for a better history-blind rule.
+                                                                          Restricting the comparison to the same three transitions gives                                          288
+266   The same distinction holds in aggregate at λ = 0.10, where
+                                                                          0.69 pp versus 0.71 pp on the primary splits. Restoring all                                             289
+267   I = 0.42 pp but B = −0.05 pp.
+                                                                          excluded test rows changes the primary mean N by less than                                              290
+
+                                                                          0.003 pp. Finally, for CLIP B/16 with both main rules and the                                           291
+268   5.3. Which classifiers benefit?
+                                                                          first 32 draws, increasing the number of histories from 2 to                                            292
+
+269   Table 3 separates the gain in stability from its price in accuracy. 16 to 64 moves the full-refit bound from 3.14% to 3.28% to                                              293
+
+270   For ridge the mean cost is just 0.03 pp, versus 0.51 pp for the 3.32%. The finite panel gives a useful approximation in this                                                294
+
+271   prototype blend. The advantage over the bound is positive for comparison.                                                                                                   295
+
+272   each of the three encoders when averaged over tasks. Removing
+273   the text term from the prototype classifier also gives a positive 5.4. Are regressions merely postponed?                                                                    296
+
+
+274   advantage on both the vision–language encoders and DINOv2- To test for delayed mistakes we draw 64 new nested paths                                                         297
+
+275   B/14 [24].                                                          per dataset and evaluate both main classifiers on all three                                             298
+      Table 4: Three successive releases with identical initial and final models. Mid   1.25 pp at ρ = 0 to about 0.25 pp at ρ = 0.9. Even at ρ = 0.5,    334
+      is mean accuracy at two and four shots. The next three columns and their sum      the matched update no longer beats the bound on average. At       335
+      count negative flips per 100 images. Excess subtracts the endpoint losses of
+      3.69 per 100.                                                                     ρ = 1, the old set is determined by the labeled union and the     336
+
+                                                                                        known selection rule. The pairing effect then vanishes exactly,   337
+                    λ     Mid 1 → 2 2 → 4 4 → 8 Sum Excess
+                                                                                        while the negative flip rate remains above 2.6%. Regression       338
+                 0.00   75.96     4.06     3.30     2.63   9.99     6.30
+                 0.10   75.91     3.51     2.90     2.65   9.06     5.37
+                                                                                        can therefore remain substantial even when storing the history    339
+
+                 0.25   75.65     2.76     2.36     2.74   7.85     4.16                provides no extra information.                                    340
+
+                 0.50   74.59     1.68     1.52     3.01   6.21     2.52
+
+      Table 5: Simulated annotation policies on CLIP B/16. With probability ρ per       6. Discussion and limitations                                     341
+
+      class the high- or low-margin half comes first. Old is predecessor accuracy. I
+                                                                         The order experiment uses a synthetic selection rule. A zero-
+      and B are as in Table 2. V bounds the pairing effect. All values except ρ are                                                                       342
+
+      on a 0–100 scale, and λ = 0.25.                                    shot margin is a measure of agreement with the text encoder and                  343
+
+                 First      ρ    Old Nmatch       I    B     V           may differ from human judgments of difficulty. In a real archive,                344
+
+                 Random 0.00 67.07        2.69 1.25 0.46 6.77            timestamps, image sources or consecutive frames can reveal                       345
+
+                 High    0.50 67.51       2.78 0.96 -0.52 5.46           which images came first. To evaluate that setting, the histories                 346
+                 Low     0.50 66.25       2.66 0.97 -0.44 5.76
+                 High    0.90 67.87       2.84 0.25 -2.40 1.76
+                                                                         and their probabilities should reflect the acquisition process.                  347
+
+                 Low     0.90 65.58       2.62 0.25 -2.28 1.90           The bound extends to a nonuniform panel by taking weighted                       348
+
+                 High    1.00 67.96       2.85 0.00 -2.83 0.00           expectations in (1) and (8). Estimating realistic probabilities                  349
+                 Low     1.00 65.42       2.61 0.00 -2.61 0.00
+                                                                         requires longitudinal data.                                                      350
+
+                                                                            A deployed system need not store a separate encoder or all                    351
+
+299   encoders. Each path starts at one shot. At two and four shots earlier predictions. For either primary classifier one can cache                      352
+
+300   we interpolate the current refit with the previously deployed the old linear head and merge it with the refitted head once                          353
+
+301   scores. At eight shots every policy switches to the identical full per update. Alternatively, if the labeled union is available, one                354
+
+302   refit. Any image that is initially correct and finally wrong must membership bit per image identifies the earlier set and permits                   355
+
+303   undergo at least one negative flip. Subtracting these unavoidable refitting the old head. Both choices assume a fixed feature space.                356
+
+304   endpoint losses from the cumulative count isolates additional Interpolating weights across incompatible encoder versions                            357
+
+305   transitions along the path.                                        would require additional alignment.                                              358
+
+306      At λ = 0.25, the final update incurs 0.10 more negative            Our tests concern top-1 decisions on fixed image collections                  359
+307   flips per hundred images than the unsmoothed path (Table 4). with balanced support and frozen representations. They do not                          360
+308   Yet the total drops by 2.14 [1.50, 2.74] per hundred, with a measure the severity of a particular error, human correction                           361
+309   decrease on each dataset. The mean intermediate accuracy cost effort or performance under new classes. The eight datasets                           362
+310   is 0.31 pp [0.20, 0.42]. At λ = 0.50 this cost rises to 1.37 pp. are a convenience sample. Their resampling intervals cannot                        363
+311   Identical endpoints allow a direct comparison of the paths, but establish performance in unrelated domains. In particular,                          364
+312   they do not remove the cost users face while the intermediate a lower regression rate alone gives no reason to prefer a                             365
+313   models are active.                                                 substantially less accurate model.                                               366
+
+
+314   5.5. What if the annotation order is predictable?
+315   The same enlarged set can be compatible with very different 7. Conclusion                                                                           367
+
+316   annotation processes. Suppose a curator picks images that
+317   already resemble their class names. A later model may be For evaluations intended to represent an expanding archive,                                368
+
+
+318   able to reconstruct much of the old selection directly from U . we recommend nesting the supports, retaining the predecessor                        369
+
+
+319   Equation (10) predicts that the value of the stored history is scores and reporting both directions of change. When histories                       370
+
+
+320   limited if the likely predecessors make similar decisions.        can be reconstructed, the shuffled control measures the benefit                   371
+
+
+321      We simulate two selection policies on CLIP B/16. We rank of the correct pairing at identical accuracy. The bound asks the                        372
+
+
+322   the 2k examples within each class c by their zero-shot margin stricter question of whether a shared update could plausibly                          373
+
+
+323   x⊤ tc − maxj̸=c x⊤ tj . Independently for each class and history, match that benefit. Under random sampling, the matched                            374
+
+
+324   we select the top k with probability ρ and a uniform size- update beat that bound in 140 of 144 settings. A predictable                             375
+
+
+325   k subset otherwise. The second policy selects the bottom k acquisition rule reduced the benefit and, in the deterministic                           376
+
+
+326   instead of the top. All policies share 32 fresh enlarged sets per case, eliminated it.                                                              377
+
+
+327   dataset and transition. We use 16 independent histories per set,
+328   since adding the complementary half would erase the intended Acknowledgments                                                                        378
+329   selection bias. This also makes the random row in Table 5 a
+330   separate control.                                                 OpenAI Codex (GPT-6) generated the study design, derivations,                     379
+
+331      Selecting high-margin examples first improves the old experimental and plotting code, figures, tables and manuscript                             380
+
+332   model’s accuracy relative to selecting low-margin examples text throughout this paper. The reported measurements were                               381
+
+333   first. Yet for both policies the advantage of pairing falls from computed from public feature arrays [14].                                          382
+383   References                                                                          [13] L. Li, B. Wang, Y. Qian, T. Neumann, X. Xie, and G. Li, “The blending       416
+                                                                                               ratio is not where the performance is: Diagnosing prototype blending        417
+384    [1] S. Yan, Y. Xiong, K. Kundu, S. Yang, S. Deng, M. Wang, W. Xia, and                  for few-shot adaptation of vision-language models,” arXiv:2608.23634,       418
+385        S. Soatto, “Positive-congruent training: Towards regression-free model              2026.                                                                       419
+386        updates,” in Proc. IEEE/CVF CVPR, 2021, pp. 14 299–14 308.                     [14] L. Li et al., “CLIPBench-Blending: Cached features and text                 420
+387    [2] M. Milani Fard, Q. Cormier, K. Canini, and M. Gupta, “Launch and                    prototypes,” Hugging Face, revision 699f3ba7, 2026. [Online]. Available:    421
+388        iterate: Reducing prediction churn,” in NeurIPS, vol. 29, 2016.                     https://huggingface.co/datasets/Liangzhi-Li/clipbench-blending              422
+389    [3] F. Träuble, J. von Kügelgen, M. Kleindessner, F. Locatello, B. Schölkopf,   [15] M. Cimpoi, S. Maji, I. Kokkinos, S. Mohamed, and A. Vedaldi,                423
+390        and P. V. Gehler, “Backward-compatible prediction updates: A proba-                 “Describing textures in the wild,” in Proc. IEEE CVPR, 2014.                424
+391        bilistic approach,” in NeurIPS, vol. 34, 2021, pp. 116–128.                    [16] P. Helber, B. Bischke, A. Dengel, and D. Borth, “EuroSAT: A novel           425
+392    [4] R. Schumann, E. Mansimov, Y.-A. Lai, N. Pappas, X. Gao, and Y. Zhang,               dataset and deep learning benchmark for land use and land cover             426
+393        “Backward compatibility during data updates by weight interpolation,” in            classification,” IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.,      427
+394        Proc. EACL, 2024, pp. 2846–2861.                                                    vol. 12, no. 7, pp. 2217–2226, 2019.                                        428
+395    [5] S. Ricci, N. Biondi, F. Pernici, and A. Del Bimbo, “Mitigating negative        [17] M.-E. Nilsback and A. Zisserman, “Automated flower classification over      429
+396        flips via margin preserving training,” arXiv:2511.08322, 2025.                      a large number of classes,” in Proc. ICVGIP, 2008.                          430
+397    [6] J. Snell, K. Swersky, and R. Zemel, “Prototypical networks for few-shot        [18] O. M. Parkhi, A. Vedaldi, A. Zisserman, and C. V. Jawahar, “Cats and        431
+398        learning,” in NeurIPS, vol. 30, 2017.                                               dogs,” in Proc. IEEE CVPR, 2012.                                            432
+399    [7] L. Bertinetto, J. F. Henriques, P. H. S. Torr, and A. Vedaldi, “Meta-          [19] S. Maji, E. Rahtu, J. Kannala, M. Blaschko, and A. Vedaldi, “Fine-grained   433
+400        learning with differentiable closed-form solvers,” in Proc. ICLR, 2019.             visual classification of aircraft,” arXiv:1306.5151, 2013.                  434
+401    [8] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal,              [20] L. Fei-Fei, R. Fergus, and P. Perona, “Learning generative visual models    435
+402        G. Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger, and I. Sutskever,           from few training examples: An incremental Bayesian approach tested         436
+403        “Learning transferable visual models from natural language supervision,”            on 101 object categories,” Comput. Vis. Image Underst., vol. 106, no. 1,    437
+404        in Proc. ICML, 2021, pp. 8748–8763.                                                 pp. 59–70, 2007.                                                            438
+405    [9] R. Zhang, W. Zhang, R. Fang, P. Gao, K. Li, J. Dai, Y. Qiao, and H. Li,        [21] J. Krause, M. Stark, J. Deng, and L. Fei-Fei, “3D object representations    439
+406        “Tip-Adapter: Training-free adaption of CLIP for few-shot classification,”          for fine-grained categorization,” in Proc. IEEE ICCV Workshops, 2013.       440
+407        in Proc. ECCV, 2022.                                                           [22] L. Bossard, M. Guillaumin, and L. V. Gool, “Food-101 – mining               441
+408   [10] Z. Wang, J. Liang, L. Sheng, R. He, Z. Wang, and T. Tan, “A hard-to-beat            discriminative components with random forests,” in Proc. ECCV, 2014.        442
+409        baseline for training-free CLIP-based adaptation,” in Proc. ICLR, 2024.        [23] M. Tschannen et al., “SigLIP 2: Multilingual vision-language encoders       443
+410   [11] J. Silva-Rodrı́guez, S. Hajimiri, I. Ben Ayed, and J. Dolz, “A closer look          with improved semantic understanding, localization, and dense features,”    444
+411        at the few-shot adaptation of large vision-language models,” in Proc.               arXiv:2502.14786, 2025.                                                     445
+412        IEEE/CVF CVPR, 2024, pp. 23 681–23 690.                                        [24] M. Oquab et al., “DINOv2: Learning robust visual features without           446
+413   [12] A. Kravets, D. Chen, and V. P. Namboodiri, “Rethinking few shot                     supervision,” arXiv:2304.07193, 2023.                                       447
+414        CLIP benchmarks: A critical analysis in the inductive setting,” in Proc.       [25] K. Zhou, J. Yang, C. C. Loy, and Z. Liu, “Learning to prompt for            448
+415        IEEE/CVF ICCV, 2025, pp. 1902–1911.                                                 vision-language models,” Int. J. Comput. Vis., vol. 130, pp. 2337–2348,     449
+                                                                                               2022.                                                                       450
+

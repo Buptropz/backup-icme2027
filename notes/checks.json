@@ -1,0 +1,28 @@
+{
+  "ICME2027-Appendix.pdf": {
+    "pages": 2,
+    "fonts_embedded": 17,
+    "paper": "US Letter",
+    "anonymous": true
+  },
+  "ICME2027-Reading.pdf": {
+    "pages": 6,
+    "fonts_embedded": 26,
+    "paper": "US Letter",
+    "anonymous": true
+  },
+  "ICME2027-Review.pdf": {
+    "pages": 6,
+    "fonts_embedded": 27,
+    "paper": "US Letter",
+    "anonymous": true
+  },
+  "ICME2027-Overleaf.zip": {
+    "entries": 16,
+    "size": 89262
+  },
+  "ICME2027-Supplement.zip": {
+    "entries": 25,
+    "size": 6625813
+  }
+}

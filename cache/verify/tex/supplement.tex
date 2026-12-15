@@ -1,0 +1,120 @@
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xurl}
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{\errmessage{Check review byline}}
+\let\inputrows\@@input
+\makeatother
+\title{Which Shots Came First?\texorpdfstring{\\}{ }Supplementary Experiments and Reproduction Details}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tabstart}{\centering\footnotesize\setlength{\tabcolsep}{3.5pt}}
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\maketitle
+\section{Data provenance and inclusion}
+We use the feature and label files distributed with Li et al., arXiv:2608.23634, at \url{https://huggingface.co/datasets/Liangzhi-Li/clipbench-blending}. The full revision and hash checks are in \texttt{study/fetch.py}. We evaluate the classifiers from scratch on these arrays. No published predictions, test-selected parameters or precomputed accuracy records enter our results. The main feature directory supplies training and test arrays for eight datasets. ImageNet and SUN397 are excluded because this directory would require constructing a training pool from a test array.
+
+\begin{table}[h]
+\caption{Primary arrays. $C$ is the number of classes, Min is the smallest class in the pool, and Drop counts excluded test rows.}
+\tabstart
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & $C$ & Pool & Min & Drop & Retained\\
+\midrule
+\inputrows counts.tex
+\midrule
+All & & 112025 & & 44 & 59763\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each dataset and encoder, we hash each raw row before normalizing it. A matched test row has the same bytes as at least one row in the training pool. We take the union of matched indices across the four encoders. Thus the 44 exclusions include a Caltech row detected only by DINOv2. The alternative split uses its own ViT-B/16 mask and retains 60,020 of 60,063 rows. Identical features need not imply identical source files, and the check leaves within-split duplicates in place. The effect of filtering can be reconstructed by joining the raw and filtered results on dataset, split, encoder, shot count and head.
+
+\section{Classifier specifications}
+For $n_s=kC$ support embeddings of dimension $d$, the ridge solution is
+\begin{equation}
+ W=(X^\top X+I_d)^{-1}(X^\top Y+T).
+\end{equation}
+When $n_s<d$ the equivalent expression
+\begin{equation}
+ W=T+X^\top(XX^\top+I_{n_s})^{-1}(Y-XT)
+\end{equation}
+reduces the system size. We use Cholesky solves. The visual classifier uses the cosine with the class mean, omitting the text term. The Tip-Adapter control uses the following fixed score on unit vectors,
+\begin{equation}
+ 100 x^\top t_c+\sum_{j:y_j=c}\exp(x^\top x_j-1).
+\end{equation}
+For the Gaussian discriminant control, center each support at its class mean and let $R$ stack the residuals. Define
+\begin{align}
+ \tau&=\mathrm{tr}(R^\top R)/(n_s-1),\\
+ w_c&=d(R^\top R+\tau I_d)^{-1}\mu_c.
+\end{align}
+The score is $100x^\top t_c+(x-\mu_c/2)^\top w_c$. All classes have equal prior. The fixed visual weight is one. We interpolate complete scores, including the bias, for every control. Only the two primary rules enter the main averages.
+
+\section{Computing the comparisons}
+Fix a test row $i$ and an enlarged set $r$. Store the number of old successes $u_{ri}$, the number of successes after interpolation $v_{ri}$, and the count $\ell_{ri}$ of old successes lost after interpolation. Write $b_{ri}$ for the binary success of the unmodified refit. In this section $v_{ri}$ is a count over histories. The statistic for the matched pairs is $\ell_{ri}/H$. All $H^2$ shuffled comparisons reduce exactly to
+\begin{equation}
+ (u_{ri}/H)(1-v_{ri}/H).
+\end{equation}
+Each old success contributes one negative flip for every updated failure. Drawing a new history without excluding the original index ensures independence. Excluding the index would multiply the difference between shuffled and matched scores by $H/(H-1)$.
+
+For independent draws $r\ne s$, replacing the nested set gives the contribution
+\begin{equation}
+ \frac{u_{ri}}{H}\left(1-\frac{\sum_{s\ne r} b_{si}}{R_0-1}\right),
+\end{equation}
+where $R_0=64$. The old and updated marginals are preserved after averaging over $r$. Unlike the other statistics, these contributions are dependent across draws. We use a dataset-level bootstrap and omit a draw-based standard error for the independent pairing contrast.
+
+\subsection{Evaluating the bound with integer counts}
+For a fixed draw, let $f_j$ count test images correctly classified by $j$ out of $H$ predecessors. Set $m=n(1-a)$ and allocate errors in ascending order of $j$. The exact expression is
+\begin{equation}
+ L_U(a)=\frac{1}{nH}\sum_{j=0}^{H}j\min\left(f_j,
+ \left[m-\sum_{s<j} f_s\right]_+\right).
+\end{equation}
+The last count can be fractional. This computation takes $O(n+H)$ time using a histogram. Over the $4^4$ possible counts on four images with three histories, the implementation agrees with exhaustive allocation for every integer budget. The independent CPU check evaluates the dual over thresholds $j/H$.
+
+\begin{table}[t]
+\caption{Primary results by dataset, averaged over 18 settings per row. $\Delta$ is the accuracy gain after refitting. $N$ and $N_{\rm ind}$ use full refits. The remaining columns use $\lambda=0.25$ at the same accuracy within each draw. Values are percentages or percentage points.}
+\tabstart
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & $\Delta$ & $N$ & $N_{\rm ind}$ & $N_{\rm match}$ & $L$ & $N_{\rm swap}$\\
+\midrule
+\inputrows datasets.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Variation across tasks and draws}
+The alternative split comes from the same datasets and should not be counted as eight independent new tasks. For example, Aircraft uses the same class and split sizes on both. On Flowers, the primary pool has only ten images per class, so four to eight shots consumes most of that pool. Even for the alternative split, where 16 shots are feasible, the smallest Caltech class is exhausted at the last step.
+
+\begin{table}[h]
+\caption{The four primary settings with $B=L-N_{\rm match}\leq0$ at $\lambda=0.25$. All are on Flowers with text-prior ridge. $I$ is the change after shuffling.}
+\tabstart
+\begin{tabular}{lrrrrr}
+\toprule
+Encoder & $k$ & $N_{\rm match}$ & $L$ & $I$ & $B$\\
+\midrule
+\inputrows misses.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our paired resampling weights come from a multinomial distribution with eight draws and equal mass on each dataset. We use the 2.5th and 97.5th percentiles of the resampled averages. To estimate simulation error, first average each paired statistic within a draw over heads and encoders. For dataset and shot groups $g$, let $s_g^2$ denote the sample variance of these 64 averages. The standard error of the overall mean is $\sqrt{\sum_g s_g^2/64}/G$, where $G=24$ for the primary comparison and $G=8$ for the trajectory comparison. We do not count histories, encoders, test images or classifiers as independent dataset replicates.
+
+\section{Additional diagnostics}
+\textbf{Panel size.}
+Holding the same first 32 draws on CLIP B/16, the mean bound for the refit at $H=2,4,8,16,32,64$ was respectively 3.14, 3.16, 3.22, 3.28, 3.31 and 3.32 percent. These are nested panels. The accuracy of the refit is fixed. Individual estimates need not increase monotonically. For fixed $a$, the minimum in the bound is a concave function of the vector of old success frequencies, as it is the pointwise minimum of affine functions. Jensen's inequality therefore gives a downward bias in expectation for a finite unbiased panel at fixed accuracy. The same argument does not automatically hold when the matched accuracy also varies with that panel.
+
+\textbf{Repeated updates.}
+Let $z_0,\ldots,z_3$ be the correctness bits along a path. If $n_-$ counts negative flips and $n_+$ counts fixes, then $n_+-n_-=z_3-z_0$. The excess over the direct endpoint loss is
+\begin{equation}
+ n_- - z_0(1-z_3)=\min(n_-,n_+).
+\end{equation}
+This counts pairs of opposite transitions. It includes a temporary success lost before the last release and a temporary error that later disappears. The endpoint comparison fixes the decisions at both ends. It assigns equal weight to every intermediate step.
+
+\textbf{Numerical checks.}
+A second implementation in NumPy float64 evaluates five sampled draws, each with both primary classifiers. It uses the primal ridge solve throughout, explicitly forms the 256 old--updated pairs per image and computes the bound from its dual. Across 70 comparisons the maximum absolute difference from the float32 GPU results was below 0.002~pp. This check covers the measurements for those draws. It does not independently validate the underlying embeddings.
+
+\section*{Acknowledgments}
+OpenAI Codex (GPT-6) generated the text, calculations, tables and accompanying code for this supplement. All empirical values use the public feature release described above.
+\end{document}

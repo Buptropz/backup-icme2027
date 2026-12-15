@@ -1,0 +1,280 @@
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xurl}
+% The conference specifies the exact anonymous byline.
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{\errmessage{Check review byline}}
+\let\inputrows\@@input
+\makeatother
+\title{Which Shots Came First? Measuring the Value of History\texorpdfstring{\\}{ }in Few-Shot Image Classification}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\indep}{\mathrm{ind}}
+\newcommand{\sw}{\mathrm{swap}}
+\newcommand{\pool}{\mathrm{pool}}
+\newcommand{\mat}{\mathrm{match}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\tabstart}{\centering\footnotesize\setlength{\tabcolsep}{3.45pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A photo classifier can gain accuracy while losing previously correct tags. How much does it help to know which images trained the deployed classifier? We hold the enlarged support set fixed and vary which half arrived first. We derive a lower bound on negative flips for updates that ignore this history and construct a control that shuffles histories at identical accuracy. Across eight datasets, three vision--language encoders and two classifiers, doubling the shots fixes 7.39\% of predictions and introduces errors on 3.34\%. Giving the previous classifier one quarter of the score reduces regressions to 2.31\%, versus 3.43\% after shuffling and a 2.96\% lower bound without history. The benefit of matching shrinks when arrival order is predictable. Over three updates with identical endpoints, retaining history reduces cumulative regressions from 9.99 to 7.85 per hundred images.
+\end{abstract}
+
+\section{Introduction}
+A curator labels four images of each aircraft type. A few-shot classifier uses those examples to tag an archive. The curator then supplies four more examples per type. Two teams rebuilding the classifier can now have the same eight images and labels, yet disagree about what constitutes a successful update. Each team may have deployed a different four-shot classifier. An image that one team needs to protect may already have been misclassified by the other.
+
+A change from correct to incorrect is a \emph{negative flip}~\cite{yan}. Its frequency depends on the relationship between two predictions. Standard few-shot accuracy curves summarize each training budget separately. Even perfect knowledge of both accuracies leaves open which tags were lost. Sampling the two training sets independently introduces a second ambiguity. An apparent regression can reflect the removal of an earlier example even though the intended update only adds examples.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{example.pdf}
+\caption{Four possible histories (rows) for the same enlarged training set, evaluated on five images (columns). Filled circles are correct. In this illustration, a shared update at 60\% accuracy must lose at least two of the ten old successes. An update that knows the history can reach the same accuracy with no losses.}
+\label{fig:toy}
+\end{figure}
+
+We ask how much of the regression rate follows from discarding the identity of the original training set. Figure~\ref{fig:toy} shows why even an ideal classifier at a given accuracy can face a constraint. If one update must work for every history, its errors must fall somewhere. The most favorable placement is on images that few earlier classifiers got right. This observation gives a lower bound that even a hypothetical update with access to test labels must respect when it cannot distinguish histories.
+
+We test the bound by fitting multiple possible predecessors of the same enlarged classifier. We then compare an update that uses its own predecessor with exactly the same collection of updated models paired independently with the predecessors. This comparison preserves the distribution of predictions on \emph{every image}. It separates the value of matching a particular model from the general effect of averaging scores.
+
+The distinction matters in practice. Across 144 settings, the enlarged classifier improves accuracy in every setting. Independent sampling nevertheless gives almost twice the measured regression rate of nested sampling. A simple interpolation with the previous classifier falls below the matched-accuracy bound in 140 settings. We examine the four exceptions, the cost in accuracy and the possibility that interpolation merely delays mistakes until the next release.
+
+\section{Related work}
+\textbf{Predictive stability.}
+Prediction churn measures changes between model releases~\cite{launch}. Positive-congruent training uses focal distillation to retain earlier correct decisions~\cite{yan}. Related work studies probabilistic updates over multiple steps~\cite{prob}, weight interpolation after training data change~\cite{bcwi}, and margin preservation~\cite{margin}. We use interpolation as a probe of information available at update time. Our question concerns the best regression rate that could be attained after removing the link to the deployed classifier. A comparison with a single retrained baseline cannot establish this limit.
+
+\textbf{Few-shot image classification.}
+Class prototypes~\cite{proto} and closed-form linear solvers~\cite{ridge} make it possible to evaluate many small labeled sets. CLIP~\cite{clip} adds a text classifier that can be combined with a visual cache~\cite{tip} or a discriminant rule~\cite{gda}. Prior evaluations have examined extra validation labels~\cite{closer}, possible exposure to benchmark images during pretraining~\cite{kravets}, and the value of optimizing the image--text mixture~\cite{li}. We use released features from the latter study~\cite{cache} to investigate a different mixture, between earlier and later classifiers. We hold the encoder, class vocabulary and test images fixed across an update.
+
+\section{What can an update preserve?}
+\subsection{A fixed set with several possible histories}
+Let $U$ contain $2k$ labeled images per class, and let $S_h$ contain $k$ per class drawn from $U$. History $h$ means that $S_h$ arrived first. We consider a uniform distribution over $H$ possible histories for this same $U$. The earlier classifier $f_h$ is fitted only on $S_h$. For test image $x_i$ with label $y_i$, define
+\begin{equation}
+ z_{hi}=\ind\{f_h(x_i)=y_i\},\qquad
+ p_i=H^{-1}\textstyle\sum_h z_{hi}.
+ \label{eq:p}
+\end{equation}
+Thus $p_i$ is the fraction of predecessors that classify image $i$ correctly. The updated classifier has correctness indicator $v_{hi}$, with $q_i=\E_h[v_{hi}]$. Randomized classifiers are allowed, with their randomness included in the expectation. Throughout this section, $\E_i$ averages uniformly over the $n$ test images. The updated accuracy $a$, negative flip rate $N$ and positive flip rate $P$ satisfy
+\begin{align}
+ a &= \E_i q_i,\qquad N=\E_{h,i}\big[z_{hi}(1-v_{hi})\big], \\
+ P &= \E_{h,i}\big[(1-z_{hi})v_{hi}\big],\qquad
+ P-N=a-\E_i p_i. \label{eq:net}
+\end{align}
+Both rates use all test images as the denominator. A wrong label changing to another wrong label contributes to neither.
+
+\subsection{A lower bound at fixed accuracy}
+Call an update \emph{history-blind} if, conditional on $U$ and the test image, its prediction distribution is independent of which history was deployed. It may use all the images in $U$, arbitrary side information independent of the selected history, and even the collection of potential predecessors without the identity of the selected one. Such an update has $N=\E_i[p_i(1-q_i)]$.
+
+\textbf{Proposition 1.} For a given $U$ and panel of histories, every history-blind update of accuracy $a$ satisfies
+\begin{align}
+ N\ \geq\ L_U(a)
+ &=\min_{\substack{0\le b_i\le1\\ \E_i b_i=a}} \E_i[p_i(1-b_i)] \label{eq:bound}\\
+ &=\max_{0\le t\le1}\left\{\E_i\min(p_i,t)-ta\right\}. \label{eq:dual}
+\end{align}
+The bound is sharp over arbitrary image-wise probabilities of correctness.
+
+\textit{Proof.}
+Moving an amount of error probability from a larger $p_i$ to a smaller one cannot increase the objective. Sort the $p_i$ from smallest to largest and allocate $n(1-a)$ errors in this order, splitting the last error if necessary. This assignment attains the minimum. For any $t$, the pointwise inequality
+\begin{equation}
+ p_i(1-b_i)\ \geq\ \min(p_i,t)-tb_i
+\end{equation}
+holds by considering $p_i\leq t$ and $p_i>t$. Taking $t$ at the boundary of the sorted allocation gives equality after averaging, proving~\eqref{eq:dual}. At $a=0$ or $1$, take $t=1$ or $0$, respectively. \hfill$\square$
+
+For Fig.~\ref{fig:toy}, the sorted fractions are $0,1/2,1/2,3/4,3/4$. With two errors out of five, even the best common allocation incurs $(0+1/2)/5=10\%$ negative flips. Attainment can require knowledge of the true labels. The bound therefore gives an optimistic reference for a classifier without history. A result above it leaves the necessity of history unresolved.
+
+\textbf{What is matched?}
+We normally match accuracy separately for each $U$ and then average. A system constrained only by overall accuracy could redistribute its errors across sets. Using the \emph{same} $t$ in~\eqref{eq:dual} for all sets gives a weaker bound valid for that overall constraint. We report $t=1/2$ as a check. For fixed $t$, concavity of $\min(p,t)$ also implies that estimating $p$ with a random panel lowers this bound in expectation relative to averaging over all possible histories.
+
+\subsection{A control with identical accuracy}
+An update that uses history may beat $L_U(a)$ by making its errors on different images for different predecessors. For each $h$, draw $h'$ independently and uniformly from the same panel, allowing $h'=h$. Score the old model from $h$ against the updated model from $h'$. Averaging all $H^2$ pairs gives
+\begin{align}
+ N_{\sw}&=\E_{i,h,h'}[z_{hi}(1-v_{h'i})]=\E_i[p_i(1-q_i)],\\
+ N_{\sw}-N_{\mat}&=\E_i\Cov_h(z_{hi},v_{hi}). \label{eq:cov}
+\end{align}
+Here $N_{\mat}$ uses the actual pairs. The control has identical per-image updated accuracy $q_i$ and identical old accuracy $p_i$. It uses each updated prediction equally often. The right side of~\eqref{eq:cov} thus measures how closely new successes track the particular old successes on the same image. The stronger comparison is
+\begin{equation}
+ L_U(a)-N_{\mat}
+ = (N_{\sw}-N_{\mat})-(N_{\sw}-L_U(a)).
+ \label{eq:two}
+\end{equation}
+The second term is nonnegative. A positive covariance alone need not suffice to beat the best possible placement of errors without history.
+
+\subsection{How much can matching help?}
+For each image the joint success probability is at most $\min(p_i,q_i)$. Writing $I=N_{\sw}-N_{\mat}$ gives a second limit,
+\begin{equation}
+ I\leq \E_i[\min(p_i,q_i)-p_iq_i]
+ \leq \underbrace{\E_i[p_i(1-p_i)]}_{V_U}.
+ \label{eq:ceiling}
+\end{equation}
+The last inequality holds because the middle expression for a fixed $p_i$ peaks at $q_i=p_i$. Thus disagreement about \emph{correctness} between plausible predecessors limits the value of matching. If they all get a query wrong, they might disagree on its class, yet no update can lose an old success there. Copying the predecessor attains the upper limit but forfeits all gains. The limit is useful for diagnosing the protocol even before fitting the updated models.
+
+With only two histories there is also a direct link to the lower bound. Let $D$ be the fraction of test images on which exactly one predecessor is correct and $\delta=a-\E_i p_i$. The only possible values of $p_i$ are $0,1/2,1$, so the maximum in~\eqref{eq:dual} occurs at one of those three values. Substituting gives
+\begin{equation}
+ L_U(a)=\max\{0,-\delta,D/4-\delta/2\}.
+ \label{eq:twohist}
+\end{equation}
+Even a more accurate shared classifier must lose some old successes whenever its gain is less than half the disagreement rate.
+
+\section{Experimental design}
+\subsection{Data and classifier families}
+We use the frozen image and text embeddings from the public CLIPBench-Blending release~\cite{li,cache}. We include the eight datasets in its main feature collection with separate training and test arrays. These cover textures (DTD~\cite{dtd}), satellite scenes (EuroSAT~\cite{eurosat}), flowers~\cite{flowers}, pets~\cite{pets}, aircraft~\cite{aircraft}, general objects (Caltech-101~\cite{caltech}), cars~\cite{cars} and food~\cite{food}. The Caltech array includes the background class. We exclude test rows whose raw embedding is byte-identical to a training row under any audited encoder. This removes 44 of 59,807 test rows. We keep the same remaining rows for all encoders. The filter cannot detect all near-duplicates or pretraining overlap.
+
+The main comparison uses CLIP ViT-B/16 and ViT-L/14~\cite{clip} and SigLIP~2 B/16~\cite{siglip}. All image vectors and dataset-specific text vectors (the released \texttt{ds} prompts) have unit norm. For text vectors $t_c$, class means $\mu_c$, and an image vector $x$, the \emph{prototype blend} scores class $c$ by
+\begin{equation}
+ s_c(x)=x^\top(t_c+\mu_c/\|\mu_c\|_2).
+\end{equation}
+Our second classifier, \emph{text-prior ridge}, uses $s(x)=W^\top x$. Let $X$ contain support images as rows, $Y$ their one-hot labels and $T$ text vectors as columns. We solve
+\begin{equation}
+ \min_W\|XW-Y\|_F^2+\|W-T\|_F^2.
+\end{equation}
+We use a sum of squared errors so the relative strength of the prior decreases with the number of examples. No extra labels are used to tune either rule.
+
+\subsection{Sampling, updating and reporting}
+We draw 64 independent sets $U$ for every dataset and $k\in\{1,2,4\}$. Each draw samples $2k$ distinct training examples uniformly within each class. The smallest training pool has ten examples per class. For each $U$, we make eight random balanced splits, drawing the partition independently for each class. Both halves of each split serve as possible old supports, giving $H=16$. Every support image is therefore included in exactly eight histories. We share the indices across encoders and classifiers.
+
+Let $s_U$ score a classifier refitted on $U$. For a predecessor $h$ with scores $s_h$, the updated scores are
+\begin{equation}
+ s_{h,\lambda}=(1-\lambda)s_U+\lambda s_h,\quad
+ \lambda\in\{0,0.10,0.25,0.50\}.
+ \label{eq:mix}
+\end{equation}
+We use the top scoring class. For both main classifiers this is equivalent to interpolating linear weights. The reference $\lambda=0$ uses only $U$. We report the entire grid and examine $\lambda=0.25$ in detail as a moderate weight. The weights are shared across datasets.
+
+We also estimate what happens if the two budgets are sampled independently. For each earlier classifier in draw $r$, we pair it with the full refit from each of the 63 other draws at the same setting. The resulting $N_{\indep}$ measures replacement of the support set. Two independent sets can overlap by chance. In contrast, the shuffled control in~\eqref{eq:cov} always uses the same enlarged set.
+
+Each setting is a dataset, encoder, classifier and shot transition. We average over test rows within a dataset, then over histories and draws, then equally over the $8\times3\times2\times3=144$ settings. We give 95\% percentile intervals from 100,000 paired resamples of the eight datasets, preserving all settings within each dataset. These intervals describe sensitivity to benchmark composition. We separately estimate Monte Carlo error across the 64 draws, grouping classifiers and encoders sharing a split. The supplement provides data counts, formulas for the controls and per-setting records.
+
+\begin{table}[t]
+\caption{Shot doubling with a full refit. Old and new are accuracies. $P$ and $N$ count fixes and losses. $N_{\indep}$ uses different draws. $L$ matches the new accuracy. All entries are percentages.}
+\label{tab:stage}
+\tabstart
+\begin{tabular}{lrrrrrr}
+\toprule
+Shots & Old & New & $P$ & $N$ & $N_{\indep}$ & $L$\\
+\midrule
+\inputrows stages.tex 
+\midrule
+Mean & 73.46 & 77.51 & 7.39 & 3.34 & 6.52 & 2.84\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\subsection{Replacing earlier examples inflates regression}
+Table~\ref{tab:stage} shows an average gain of 4.05 percentage points (pp), comprising 7.39\% fixes and 3.34\% new mistakes. The latter rate exceeds the net gain in 56 of 144 settings. The two quantities become close at four to eight shots, where 5.50\% of predictions improve and 2.65\% regress. Nearly half of the corrections are offset by new mistakes.
+
+Independent pairing preserves both endpoint accuracies exactly but raises $N$ from 3.34\% to 6.52\%. The 3.18~pp increase has a dataset resampling interval of $[2.15,4.16]$ and is positive in all 144 settings. Since $P-N$ is fixed, the same increase occurs in apparent fixes. For a growing collection, independent pairing would overstate how many old successes an update puts at risk.
+
+How much room does the full refit leave for a better update without history? Its bound averages 2.84\%, or 85\% of its observed negative flip rate. At the same accuracy for each enlarged set, even a label-informed reallocation of errors that ignores history could save only about 0.50~pp on average.
+
+\begin{table}[t]
+\caption{Matching the old classifier at each interpolation weight. Accuracy and flip rates are in percent. $I=N_{\sw}-N_{\mat}$ measures the effect of matching. $B=L-N_{\mat}$ measures the advantage over the bound. Both differences are in pp.}
+\label{tab:w}
+\tabstart
+\begin{tabular}{rrrrrrr}
+\toprule
+$\lambda$ & Acc. & $N_{\mat}$ & $N_{\sw}$ & $L$ & $I$ & $B$\\
+\midrule
+\inputrows weights.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{datasets-plot.pdf}
+\caption{At $\lambda=0.25$, each row compares the same updated classifiers against their own predecessors and against randomly paired predecessors from the same enlarged set. Vertical marks show the optimistic bound at that accuracy.}
+\label{fig:sets}
+\end{figure}
+
+\subsection{The identity of the predecessor matters}
+At $\lambda=0.25$, interpolation reduces $N$ from 3.34\% to 2.31\%, a 31\% relative reduction. It also lowers accuracy by 0.27~pp $[0.18,0.36]$ compared with the full refit. The equal-accuracy control in Table~\ref{tab:w} separates this cost from the value of knowing the predecessor. Pairing an interpolated classifier with an independently selected history raises $N$ to 3.43\%. The difference of 1.12~pp $[0.77,1.46]$ comes entirely from the pairing. It is positive in all settings. The effect is largest on aircraft and smallest on flowers (Fig.~\ref{fig:sets}).
+
+The lower bound at the interpolated accuracy is 2.96\%. The matched update improves on this by 0.65~pp $[0.43,0.85]$. In the decomposition of~\eqref{eq:two}, about 0.47~pp of the 1.12~pp pairing effect could in principle be recovered by placing mistakes better without history. The remaining difference requires information about the deployed predecessor under our protocol. A common threshold $t=1/2$ still gives a 0.61~pp advantage $[0.39,0.80]$ when only average accuracy is matched. The Monte Carlo standard errors for $I$ and $B$ are both below 0.004~pp.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{bound.pdf}
+\caption{Each marker averages 64 draws for one setting at $\lambda=0.25$. Points below the diagonal have fewer regressions than any history-blind update matching the accuracy of each draw. The four exceptions are text-prior ridge classifiers on Flowers.}
+\label{fig:bound}
+\end{figure}
+
+Figure~\ref{fig:bound} locates the exceptions. Three come from one to two shots on Flowers, one per encoder. The fourth uses two to four shots with CLIP B/16. On Flowers, the average full refit loses just 0.93\% of test predictions, leaving little room for improvement. The largest shortfall against the bound is 0.75~pp on the one-shot CLIP B/16 ridge update. A positive pairing effect can coexist with room for a better history-blind rule. The same distinction holds in aggregate at $\lambda=0.10$, where $I=0.42$~pp but $B=-0.05$~pp.
+
+\begin{table}[t]
+\caption{Breakdowns and controls. The first five rows summarize the primary settings in two ways. $M$ counts settings, $\Delta$ is the refit gain, $N$ its flip rate and $d$ the accuracy cost of interpolation. The last three columns use $\lambda=0.25$.}
+\label{tab:checks}
+\tabstart
+\begin{tabular}{lrrrrrr}
+\toprule
+Group & $M$ & $\Delta$ & $N$ & $d$ & $N_{\mat}$ & $B$\\
+\midrule
+\inputrows controls.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which classifiers benefit?}
+Table~\ref{tab:checks} separates the gain in stability from its price in accuracy. For ridge the mean cost is just 0.03~pp, versus 0.51~pp for the prototype blend. The advantage over the bound is positive for each of the three encoders when averaged over tasks. Removing the text term from the prototype classifier also gives a positive advantage on both the vision--language encoders and DINOv2-B/14~\cite{dino}.
+
+We test two additional rules on CLIP B/16 with a single view per image. A fixed Tip-Adapter~\cite{tip} with unit cache weight and sharpness changes few predictions and has $B=-0.12$~pp. A Gaussian discriminant rule~\cite{gda} with unit visual weight has $B=2.04$~pp but loses 2.11~pp of accuracy. We use $k=2,4$ for this rule because a single example gives zero within-class scatter. These are controls for sensitivity to the update rule. Their settings omit the validation searches and augmentation used in tuned implementations.
+
+\textbf{Splits and panel size.}
+On the alternative CoOp-style splits~\cite{coop,cache}, CLIP B/16 with the two main rules gives $B=0.67$~pp over four transitions ending at 16 shots. Restricting the comparison to the same three transitions gives 0.69~pp versus 0.71~pp on the primary splits. Restoring all excluded test rows changes the primary mean $N$ by less than 0.003~pp. Finally, for CLIP B/16 with both main rules and the first 32 draws, increasing the number of histories from 2 to 16 to 64 moves the full-refit bound from 3.14\% to 3.28\% to 3.32\%. The finite panel gives a useful approximation in this comparison.
+
+\begin{table}[t]
+\caption{Three successive releases with identical initial and final models. Mid is mean accuracy at two and four shots. The next three columns and their sum count negative flips per 100 images. Excess subtracts the endpoint losses of 3.69 per 100.}
+\label{tab:path}
+\tabstart
+\begin{tabular}{rrrrrrr}
+\toprule
+$\lambda$ & Mid & $1\to2$ & $2\to4$ & $4\to8$ & Sum & Excess\\
+\midrule
+\inputrows trajectory.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Are regressions merely postponed?}
+To test for delayed mistakes we draw 64 new nested paths per dataset and evaluate both main classifiers on all three encoders. Each path starts at one shot. At two and four shots we interpolate the current refit with the \emph{previously deployed} scores. At eight shots every policy switches to the identical full refit. Any image that is initially correct and finally wrong must undergo at least one negative flip. Subtracting these unavoidable endpoint losses from the cumulative count isolates additional transitions along the path.
+
+At $\lambda=0.25$, the final update incurs 0.10 more negative flips per hundred images than the unsmoothed path (Table~\ref{tab:path}). Yet the total drops by 2.14 $[1.50,2.74]$ per hundred, with a decrease on each dataset. The mean intermediate accuracy cost is 0.31~pp $[0.20,0.42]$. At $\lambda=0.50$ this cost rises to 1.37~pp. Identical endpoints allow a direct comparison of the paths, but they do not remove the cost users face while the intermediate models are active.
+
+\subsection{What if the annotation order is predictable?}
+The same enlarged set can be compatible with very different annotation processes. Suppose a curator picks images that already resemble their class names. A later model may be able to reconstruct much of the old selection directly from $U$. Equation~\eqref{eq:ceiling} predicts that the value of the stored history is limited if the likely predecessors make similar decisions.
+
+\begin{table}[t]
+\caption{Simulated annotation policies on CLIP B/16. With probability $\rho$ per class the high- or low-margin half comes first. Old is predecessor accuracy. $I$ and $B$ are as in Table~\ref{tab:w}. $V$ bounds the pairing effect. All values except $\rho$ are on a 0--100 scale, and $\lambda=0.25$.}
+\label{tab:arrival}
+\tabstart
+\begin{tabular}{lrrrrrr}
+\toprule
+First & $\rho$ & Old & $N_{\mat}$ & $I$ & $B$ & $V$\\
+\midrule
+\inputrows arrival.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+We simulate two selection policies on CLIP B/16. We rank the $2k$ examples within each class $c$ by their zero-shot margin $x^\top t_c-\max_{j\ne c} x^\top t_j$. Independently for each class and history, we select the top $k$ with probability $\rho$ and a uniform size-$k$ subset otherwise. The second policy selects the bottom $k$ instead of the top. All policies share 32 fresh enlarged sets per dataset and transition. We use 16 independent histories per set, since adding the complementary half would erase the intended selection bias. This also makes the random row in Table~\ref{tab:arrival} a separate control.
+
+Selecting high-margin examples first improves the old model's accuracy relative to selecting low-margin examples first. Yet for both policies the advantage of pairing falls from 1.25~pp at $\rho=0$ to about 0.25~pp at $\rho=0.9$. Even at $\rho=0.5$, the matched update no longer beats the bound on average. At $\rho=1$, the old set is determined by the labeled union and the known selection rule. The pairing effect then vanishes exactly, while the negative flip rate remains above 2.6\%. Regression can therefore remain substantial even when storing the history provides no extra information.
+
+\section{Discussion and limitations}
+The order experiment uses a synthetic selection rule. A zero-shot margin is a measure of agreement with the text encoder and may differ from human judgments of difficulty. In a real archive, timestamps, image sources or consecutive frames can reveal which images came first. To evaluate that setting, the histories and their probabilities should reflect the acquisition process. The bound extends to a nonuniform panel by taking weighted expectations in~\eqref{eq:p} and~\eqref{eq:cov}. Estimating realistic probabilities requires longitudinal data.
+
+A deployed system need not store a separate encoder or all earlier predictions. For either primary classifier one can cache the old linear head and merge it with the refitted head once per update. Alternatively, if the labeled union is available, one membership bit per image identifies the earlier set and permits refitting the old head. Both choices assume a fixed feature space. Interpolating weights across incompatible encoder versions would require additional alignment.
+
+Our tests concern top-1 decisions on fixed image collections with balanced support and frozen representations. They do not measure the severity of a particular error, human correction effort or performance under new classes. The eight datasets are a convenience sample. Their resampling intervals cannot establish performance in unrelated domains. In particular, a lower regression rate alone gives no reason to prefer a substantially less accurate model.
+
+\section{Conclusion}
+For evaluations intended to represent an expanding archive, we recommend nesting the supports, retaining the predecessor scores and reporting both directions of change. When histories can be reconstructed, the shuffled control measures the benefit of the correct pairing at identical accuracy. The bound asks the stricter question of whether a shared update could plausibly match that benefit. Under random sampling, the matched update beat that bound in 140 of 144 settings. A predictable acquisition rule reduced the benefit and, in the deterministic case, eliminated it.
+
+\section*{Acknowledgments}
+OpenAI Codex (GPT-6) generated the study design, derivations, experimental and plotting code, figures, tables and manuscript text throughout this paper. The reported measurements were computed from public feature arrays~\cite{cache}.
+
+\IEEEtriggeratref{13}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

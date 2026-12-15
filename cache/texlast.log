@@ -1,0 +1,158 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 8 November 2026. Version 4.89.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  main.tex
+Category 'changed_user':
+  main.tex
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -interaction=nonstopmode -halt-on-error -no-shell-escape -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-09-09>
+(./ieeeconf.cls
+Document Class: ieeeconf 2026/11/02 Unified IEEE conference class V1.1
+(/home/saining/texlive/2026/texmf-dist/tex/latex/ieeetran/IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+(/home/saining/texlive/2026/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+-- This is a 10 point document.
+) (/home/saining/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/tools/array.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/cite/cite.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/comment/comment.sty
+Excluding comment 'comment')
+(/home/saining/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/home/saining/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.st
+y) (/home/saining/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/home/saining/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/home/saining/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/nameref/nameref.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestrin
+g.sty (/home/saining/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)
+)) (/home/saining/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/home/saining/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/home/saining/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/home/saining/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.
+sty
+(/home/saining/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.
+sty))) (/home/saining/texlive/2026/texmf-dist/tex/latex/lineno/lineno.sty)
+Excluding comment 'acknowledgments')
+(/home/saining/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+(/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+) (/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+ (./main.aux)
+-- Lines per column: 56 (exact).
+(/home/saining/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+
+Package epstopdf Warning: Shell escape feature is not enabled.
+
+(/home/saining/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/mt-ptm.cfg)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/psnfss/ot1phv.fd) [1{/home/sai
+ning/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/saining/t
+exlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc} <./example.pdf>]
+(/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/home/saining/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg) [2]
+(/home/saining/texlive/2026/texmf-dist/tex/latex/psnfss/ot1pcr.fd)
+(./stages.tex) (./weights.tex) [3] (./controls.tex) (./trajectory.tex) [4 <./da
+tasets-plot.pdf> <./bound.pdf>] (./arrival.tex) (./main.bbl [5])
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[6] (./main.aux) )</home/saining/texlive/2026/texmf-dist/fonts/type1/public/ams
+fonts/cm/cmbx10.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmex10.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmmi10.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi5.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi7.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi8.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmr10.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmr6.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmr7.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmr8.pfb></home/saining/texlive/2026/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy10.pfb></home/saining/texlive/2026/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmsy5.pfb></home/saining/texlive/2026/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmsy7.pfb></home/saining/texlive/2026/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy8.pfb></home/saining/texlive/2026/texmf-dist/fonts/t
+ype1/public/amsfonts/symbols/msam10.pfb></home/saining/texlive/2026/texmf-dist/
+fonts/type1/public/amsfonts/symbols/msbm10.pfb></home/saining/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></home/saining/texlive/202
+6/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></home/saining/texlive/2026/tex
+mf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></home/saining/texlive/2026/texmf-d
+ist/fonts/type1/urw/times/utmb8a.pfb></home/saining/texlive/2026/texmf-dist/fon
+ts/type1/urw/times/utmr8a.pfb></home/saining/texlive/2026/texmf-dist/fonts/type
+1/urw/times/utmri8a.pfb>
+Output written on main.pdf (6 pages, 326284 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./refs.bib
+Latexmk: All targets (main.pdf) are up-to-date
+
+Latexmk: Nothing to do for 'supplement.tex'.
+Latexmk: All targets (supplement.pdf) are up-to-date
+

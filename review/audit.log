@@ -1,0 +1,75 @@
+Primary 9216 144
+Original and interpolated accuracy and flip rates
+10 accuracy drop >0, >0.5, >1, mean,max 103 0 0 0.047377868675238716 0.392317124 drop > N gain 1 net gain 144 B>0 76 I>0 144
+25 accuracy drop >0, >0.5, >1, mean,max 113 32 10 0.26841237089409725 1.42084852590625 drop > N gain 8 net gain 144 B>0 140 I>0 144
+50 accuracy drop >0, >0.5, >1, mean,max 131 97 66 1.0373672608773872 4.10576237609375 drop > N gain 31 net gain 144 B>0 144 I>0 144
+delta P, delta N vs refit -1.2995583365863714 -1.0311459656922741
+heads
+           gain    drop25    save25  effect25   below25
+head                                                   
+blend  4.766264  0.505629  1.102300  1.308535  0.785333
+ridge  3.341607  0.031196  0.959992  0.929079  0.507994
+head
+blend    72
+ridge    41
+Name: drop25, dtype: int64
+positive B means vs pointwise lower vs Bonferroni (conditional on fixed queries) 140 140 140
+draw-level positives 8941 9216 minimum fraction by setting 0.0
+                               below25      B_lo      B_hi
+ds      net          head  k                              
+flowers ViT-B-16     ridge 1 -0.747822 -0.777133 -0.718510
+        ViT-L-14     ridge 1 -0.401670 -0.422639 -0.380700
+        ViT-B-16     ridge 2 -0.125806 -0.138879 -0.112733
+        SigLIP2-B-16 ridge 1 -0.063143 -0.075511 -0.050774
+                           4  0.033466  0.030911  0.036022
+        ViT-L-14     ridge 2  0.047356  0.036232  0.058480
+        SigLIP2-B-16 ridge 2  0.051865  0.045301  0.058429
+        ViT-L-14     ridge 4  0.084872  0.079880  0.089865
+dataset leave-one-out
+aircraft [0.596 0.569 1.008 0.264]
+caltech101 [0.685 0.641 1.193 0.267]
+cars [0.607 0.564 1.069 0.271]
+dtd [0.624 0.588 1.063 0.247]
+eurosat [0.604 0.563 1.071 0.236]
+flowers [0.73  0.69  1.23  0.274]
+food101 [0.673 0.628 1.173 0.292]
+pets [0.655 0.61  1.144 0.296]
+posthoc same acc randomized retention feasible settings 113 wins 113 NFR 2.177344562050055 2.915194243748299
+overall same-accuracy randomized retention 0.06621032365331994 3.1193843022513543
+full       77.510020
+acc25      77.241607
+loss        3.340564
+neg25       2.309418
+rescue      7.394499
+fixes25     6.094941
+dtype: float64
+multiple rounds                a1         a8  intermediate     total       n48
+weight                                                        
+0       68.636402  80.751074     75.960670  9.989578  2.631160
+10      68.636402  80.751074     75.911575  9.060644  2.652100
+25      68.636402  80.751074     75.648024  7.854224  2.735094
+50      68.636402  80.751074     74.590055  6.209490  3.009933
+              intermediate      total
+head  weight                         
+blend 0          76.377356   9.445583
+      10         76.215634   8.372003
+      25         75.690625   7.054553
+      50         73.956304   5.446679
+ridge 0          75.543984  10.533573
+      10         75.607517   9.749285
+      25         75.605422   8.653895
+      50         75.223806   6.972301
+blend gda 16 0 2 [73.674  2.24  75.931  4.808]
+blend ridge 72 0 1 [77.344  2.065 77.17   4.983]
+ridge blend 72 0 10 [77.139  2.554 77.85   4.624]
+ridge gda 16 0 3 [73.119  2.681 75.931  4.728]
+Empty DataFrame
+Columns: [ds, net, k, head, alt, copy_B, copy_I, acc25, neg25, alt_acc, alt_n, dominates, beats_refit]
+Index: []
+copy endpoint [4.82530984 6.11217848] 144 144
+                  policy  accuracy_pct  positive_flips_pct  negative_flips_pct     I_pp      B_pp
+              full_refit     77.510020            7.394499            3.340564 0.000000 -0.502998
+              matched_25     77.241607            6.094941            2.309418 1.118807  0.646663
+             shuffled_25     77.241607            7.213748            3.428225 0.000000 -0.472144
+              retain_all     73.456084            0.000000            0.000000 6.112178  4.825310
+random_retention_overall     77.241607            6.904907            3.119384      NaN       NaN

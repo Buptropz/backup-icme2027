@@ -1,0 +1,14 @@
+/cache/
+/.ruff_cache/
+__pycache__/
+*.pyc
+/paper/*.aux
+/paper/*.blg
+/paper/*.log
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.out
+/paper/*.bbl
+/paper/*.synctex.gz
+/paper/main.pdf
+/paper/supplement.pdf

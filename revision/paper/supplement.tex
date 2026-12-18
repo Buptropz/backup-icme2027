@@ -1,0 +1,356 @@
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xurl}
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{\errmessage{Check review byline}}
+\let\inputrows\@@input
+\makeatother
+\title{Supplement to The Cost of Discarding Model History\texorpdfstring{\\}{ }in Few-Shot Image Classification}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tabstart}{\centering\footnotesize\setlength{\tabcolsep}{2.8pt}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\maketitle
+
+\section{Data and Classifiers}
+The primary experiments use the public \href{https://huggingface.co/datasets/Liangzhi-Li/clipbench-blending}{CLIPBench-Blending release} of Li et al.\ (arXiv:2608.23634), revision \texttt{699f3ba7}. We use the image features, labels and text embeddings for all eight datasets with separate training and test arrays. ImageNet and SUN397 lack a separate training pool in this directory. Accuracies and flip rates are percentages, with differences in percentage points (pp).
+
+\begin{table}[ht]
+\caption{Primary datasets. $C$ counts classes, Pool counts training images, Min is the smallest training class and Drop counts excluded test rows.}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Dataset & $C$ & Pool & Min & Drop & Retained\\
+\midrule
+\inputrows counts.tex
+\midrule
+Total & & 112025 & & 44 & 59763\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Cross-split similarity}
+We hash each embedding before normalization and exclude a test row if it matches any training row byte for byte under either CLIP encoder, SigLIP~2 or DINOv2. We apply the union of these masks to all encoders. One Caltech row is flagged only by DINOv2. The alternative CoOp split uses its own CLIP B/16 mask and retains 60,020 of 60,063 query images.
+
+For each remaining test image, we also compute its largest cosine similarity to any training image, maximizing over the four encoders. Table~\ref{tab:similar} applies the same additional exclusions to all classifiers. Removing visually similar images changes task difficulty. Cosine similarity is an imperfect proxy for duplication and cannot establish whether an image appeared in pretraining.
+
+\begin{table}[ht]
+\caption{Additional filtering at $\lambda=0.25$. Drop counts queries at or above the cutoff among the 59,763 retained rows. $M$ counts settings with $B>0$ out of 144.}
+\label{tab:similar}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Cosine & Drop & $N$ & $I$ & $B$ & $M$ & $A(N)$\\
+\midrule
+\inputrows near.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Classifier specifications}
+With $k$ images from each of $C$ classes, $X$ has $kC$ rows and $d$ columns. The columns of $T$ contain the text vectors and $Y$ is a one-hot target matrix. The ridge solution has two equivalent forms
+\begin{align}
+ W&=(X^\top X+I_d)^{-1}(X^\top Y+T),\\
+ W&=T+X^\top(XX^\top+I_{kC})^{-1}(Y-XT).
+\end{align}
+We solve the smaller system by Cholesky factorization. The prototype blend adds a unit text vector to a unit-normalized image centroid. We do not normalize that sum before computing the score.
+
+\begin{table}[t]
+\caption{Classifier and split controls. $M$ counts settings. $\Delta$ and $N_F$ refer to full refitting. Cost is refit minus interpolated accuracy. $N$ and $B$ use $\lambda=0.25$. The first five rows group the primary settings in two ways.}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Group & $M$ & $\Delta$ & $N_F$ & Cost & $N$ & $B$\\
+\midrule
+\inputrows controls.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The vision-only rule drops the text term. We evaluate it on the three vision--language encoders (VL) and DINOv2-B/14. Our fixed Tip-Adapter control scores class $c$ by
+\begin{equation}
+ 100 x^\top t_c+\sum_{j:y_j=c}\exp(x^\top x_j-1).
+\end{equation}
+For Gaussian discriminant analysis (GDA), center each support at its class mean $\mu_c$ and let $R$ stack the residuals. With equal priors, define
+\begin{align}
+ \tau&=\operatorname{tr}(R^\top R)/(kC-1),\\
+ w_c&=d(R^\top R+\tau I_d)^{-1}\mu_c.
+\end{align}
+The score is $100x^\top t_c+(x-\mu_c/2)^\top w_c$. GDA uses $k=2,4$ because within-class scatter vanishes at one shot. We mix complete scores, including the bias. These two controls use single views and fixed settings on CLIP B/16. Comparisons within a classifier family use the same predecessor.
+
+\section{Computing the Comparisons}
+\subsection{Sufficient statistics}
+For query $i$ and enlarged support draw $r$, store the counts $u_{ri}$ of old successes, $v_{ri}$ of updated successes and $\ell_{ri}$ of old successes lost. Let $b_{ri}$ denote binary correctness of the full refit. Averaging $\ell_{ri}/H$ gives the matched rate. All $H^2$ independent pairings on the same enlarged set reduce to
+\begin{equation}
+ \frac{u_{ri}}{H}\left(1-\frac{v_{ri}}{H}\right).
+\end{equation}
+We include the diagonal. Excluding the original index would multiply the difference between shuffled and matched rates by $H/(H-1)$.
+
+For independently drawn supports we pair $r$ with each other draw $s\ne r$ at the same setting. With $R_0=64$ draws the contribution is
+\begin{equation}
+ \frac{u_{ri}}{H}\left(1-\frac{\sum_{s\ne r}b_{si}}{R_0-1}\right).
+\end{equation}
+Both endpoint accuracies are preserved. The two sets may overlap by chance. The resulting terms share observations, so we omit an independent-draw standard error for this comparison.
+
+\begin{table}[ht]
+\caption{Full refits. $P_F$ and $N_F$ use nested supports. $N_{\rm ind}$ uses independently drawn pairs. $L_U$ is the mean bound at the full refit's accuracy for each enlarged set.}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Shots & Old & Refit & $P_F$ & $N_F$ & $N_{\rm ind}$ & $L_U$\\
+\midrule
+\inputrows stages.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{One accuracy constraint per enlarged set}
+Let $f_j$ count the test images classified correctly by exactly $j$ of $H$ predecessors. For $n$ images and error mass $m=n(1-a)$, assigning errors to the smallest counts first gives
+\begin{equation}
+ L_U(a)=\frac{1}{nH}\sum_{j=0}^H j\min\left(f_j,
+ \left[m-\sum_{s<j}f_s\right]_+\right).
+\end{equation}
+The last bin may be fractional. This computation takes $O(n+H)$ time. The pairing effect decomposes into the advantage over the bound and the slack in the shuffled reference,
+\begin{equation}
+ I=B+\E_U\left[N_{{\rm swap},U}-L_U(a_U)\right].
+\end{equation}
+The nonnegative second term accounts for 0.47 of the 1.12~pp pairing effect at $\lambda=0.25$.
+
+\begin{table}[ht]
+\caption{Results by dataset. $\Delta$ is the gain after refitting. $N_F$ and $N_{\rm ind}$ use full refits. The remaining columns use $\lambda=0.25$ and the per-draw accuracy constraint.}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Dataset & $\Delta$ & $N_F$ & $N_{\rm ind}$ & $N$ & $L_U$ & $N_{\rm swap}$\\
+\midrule
+\inputrows datasets.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+\caption{The four settings with $B\leq0$ at $\lambda=0.25$. All use ridge on Flowers. Differences are computed before rounding.}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Encoder & $k$ & $N$ & $L_U$ & $I$ & $B$\\
+\midrule
+\inputrows misses.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{One aggregate accuracy constraint}
+Form the vector $(f_0/n,\ldots,f_H/n)$ separately for each draw, then average within settings and across settings. Normalizing before averaging gives every setting equal weight regardless of image count. Let $w_j$ be the resulting mass at $p=j/H$. Then
+\begin{equation}
+ C(t)=\sum_{j=0}^H w_j\min(j/H,t).
+\end{equation}
+A single threshold must apply to every draw. Thus the pooled lower bound at 77.24\% accuracy is 2.92\%, compared with 2.96\% when matching each draw's accuracy. At the refit's 77.51\% the bounds are 2.78\% and 2.84\%, respectively.
+
+Let $b_j$ be the assigned success probability at $p=j/H$. We verify the inverse formula by solving
+\begin{align}
+ \min_{0\leq b_j\leq1}\quad &\sum_j w_j b_j \nonumber\\
+ \text{subject to}\quad &\sum_j w_j(j/H)(1-b_j)\leq \nu.
+\end{align}
+The linear program with 17 variables reproduces all five requirements in the paper. For the 25\% mixture the maximizing threshold is $7/16$. The measured rate of $2.309418\%$ implies a minimum accuracy of $78.595224\%$ before rounding to two decimals. At zero allowed flips a shared update must be correct wherever $p>0$, or on 89.26\% of the weighted archive.
+
+\begin{table}[ht]
+\caption{Nested panels from the same sequence of 64 histories in each draw of all 144 settings. $M$ counts settings with $B>0$.}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$H$ & $N$ & $I$ & $B$ & $M$ & $A(N)$\\
+\midrule
+\inputrows panels.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Policy Comparisons}
+\subsection{Matching accuracy in expectation}
+With probability $r$ retain the previous classifier for a whole update. Otherwise release the full refit. To attain expected accuracy $a_M$ use $r=(a_F-a_M)/(a_F-a_0)$. The expected negative flip rate is $(1-r)N_F$. A common probability across settings gives $r=0.06621$. Solving per setting yields a valid probability in 113 settings. Interpolation has a lower negative flip rate in all 113, averaging 2.18\% versus 2.92\%. In the other 31, interpolation is more accurate than either endpoint.
+
+\begin{table}[ht]
+\caption{Policies on the primary archives. Defer uses the lowest refit margins among all images. Rank changes the indicated fraction of old--refit disagreements. Same edits uses the count from interpolation at $\lambda=0.25$.}
+\label{tab:policies}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rule & Edits & Acc. & $P$ & $N$\\
+\midrule
+\inputrows all-policies.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{A fixed number of edits}
+We edit the $K$ disagreements with the largest refit score gains. Convex interpolation preserves agreements, so this budget never exceeds the number of disagreements. Changes between two wrong labels make the edit rate larger than $P+N$.
+
+The deferral baseline retains old labels for a fixed fraction of all queries with the smallest gap between the top two refit scores. We round all counts down and break ties by query order. We added the 50\%, 75\% and 90\% ranking grid as an exploratory follow-up to the equal-edit comparison.
+
+We form all pairwise mixtures within each family including the endpoints. At the interpolated accuracy, the lowest expected negative flip rate is 2.62\% for the deferral grid and 1.98\% for the ranking grid. We selected these pairs and mixing probabilities using evaluation summaries. They are descriptive references and cannot estimate the out-of-sample performance of a selected policy.
+
+\subsection{Simulated acquisition rules}
+Score each support of class $c$ by the zero-shot margin $x^\top t_c-\max_{j\ne c}x^\top t_j$. Independently per class and history choose the top $k$ with probability $\rho$, or a uniform subset of size $k$ otherwise. Repeat with the bottom $k$. We use 32 fresh enlarged sets per dataset and transition with CLIP B/16 and both heads. The 16 histories are independent within each set. Including their complements would cancel the selection bias. The random row in Table~\ref{tab:arrival} therefore has its own sampling protocol.
+
+\begin{table}[ht]
+\caption{Simulated first batches at $\lambda=0.25$. $V=\E_i[p_i(1-p_i)]$ is the upper limit on $I$. $I$, $B$ and $V$ are in pp.}
+\label{tab:arrival}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+First & $\rho$ & Old & $N$ & $I$ & $B$ & $V$\\
+\midrule
+\inputrows arrival.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Repeated updates}
+We sample eight examples per class without replacement and use the first one, two, four and eight in succession. At two and four shots the previous scores come from the last deployed model. Every policy ends with the raw eight-shot refit. For correctness bits $z_0,\ldots,z_3$, let $n_-$ count negative transitions and $n_+$ positive ones. Then $n_+-n_-=z_3-z_0$ and
+\begin{equation}
+ n_- - z_0(1-z_3)=\min(n_-,n_+).
+\end{equation}
+Excess flips count pairs of opposite transitions. A temporary correction followed by a regression contributes one such pair, as does a temporary error later corrected.
+
+\section{Two Dated Archives}
+\subsection{Filtering and feature extraction}
+We encode original images with \href{https://huggingface.co/openai/clip-vit-base-patch16}{OpenAI CLIP ViT-B/16}, revision \texttt{57c21647}. We resize the shorter side to 224 pixels with bicubic interpolation, take a $224\times224$ center crop, convert to RGB and apply the model's normalization. We use the first frame of animated files. The projected 512-dimensional image and text vectors have unit length. No processed input is identical across the training and query pools. The maximum cross-pool cosine is 0.9623 or less on CLEAR-10 and 0.9666 or less on CCT, below our 0.995 exclusion threshold.
+
+\textbf{CLEAR-10.}
+We use the \href{https://clear-benchmark.github.io/}{CLEAR benchmark} of Lin et al.\ (NeurIPS Datasets and Benchmarks, 2021), in the \href{https://huggingface.co/datasets/elvishelvis6/CLEAR-Continual_Learning_Benchmark}{public image release}, revision \texttt{b518a845}. We omit the background class. The 5,500 test images span upload periods 0 through 10 with 50 per class per period. Labeled training data cover periods 1 through 10. We exclude training contributors who appear in the query archive, keep at most one image per remaining contributor within each class and period, and cap each group at 32 in hash order of the image identifiers. Five hockey groups have 20 to 30 eligible contributors. We retain all of them. The training pool has 3,172 images. We verify chronological order using upload times.
+
+One prompt names the class, for example \emph{a photo of a bus.} The script \texttt{dated\_images.py} contains all prompt strings. CLEAR used vision--language retrieval during curation. Its high accuracy may reflect this selection process.
+
+\textbf{Caltech Camera Traps.}
+We use the \href{https://lila.science/datasets/caltech-camera-traps}{full Caltech Camera Traps release}, image-level labels and the public train/validation location split. For capture years 2011 through 2014, we keep singly labeled first frames of animal sequences with at most the earliest eligible frame per category, site and day. We require at least 32 eligible training images in each year and at least 64 queries overall per category. We cap training groups at 64 per category and year in hash order of filenames. The categories are bird, bobcat, coyote, deer, rabbit, raccoon, skunk and squirrel. The template is \emph{a camera trap photo of a [class].} The resulting 1,976 training and 3,353 query images come from disjoint locations. No sequence contributes more than one frame.
+
+\subsection{Chronology and query populations}
+In each of 64 draws for each $k$, we sample $k$ images per class from one period and another $k$ from its successor. Both heads see the same supports. Table~\ref{tab:periods} averages draws, heads and shot counts within period pairs. We weight the pairs equally within each archive.
+
+\begin{table}[ht]
+\caption{All adjacent period pairs. $F$ is refit accuracy and $M$ is interpolated accuracy. $N_F$ and $N_M$ are their negative flip rates.}
+\label{tab:periods}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Archive & Periods & $F$ & $N_F$ & $M$ & $N_M$\\
+\midrule
+\inputrows windows.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+\caption{Dated archive controls. Ordered, Past and Balanced use the actual earlier batch. Random changes which images trained the predecessor but keeps the enlarged support.}
+\label{tab:scope}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Archive & Scope & Old & $F$ & $N_F$ & $M$ & $N_M$\\
+\midrule
+\inputrows dated-scopes.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Past in Table~\ref{tab:scope} restricts queries to dates at or before the earlier period's end. Balanced averages uniformly over categories and then over queries within each category. Random assigns a uniform half of each enlarged set as the old support. This changes the distribution of earlier predictions. The primary shuffle control instead holds both marginal distributions fixed.
+
+\textbf{Illustrative images.}
+We selected two clear examples with opposite outcomes from the 2012--2013 prototype update (draw 0, two to four shots). Both predate the second batch. Their signed true-class margins after interpolation are $+0.0105$ and $-0.0150$. The code in \texttt{case\_pair.py} verifies predictions and source identifiers. Both photographs are by Erin Boydston and distributed by Caltech Camera Traps under \href{https://cdla.dev/permissive-1-0/}{CDLA-Permissive-1.0}.
+
+\section{Uncertainty and Reproduction}
+\subsection{Sources of variation}
+We resample eight datasets with replacement 100,000 times, retaining all paired observations. We recompute the weighted histogram, target rate and optimal threshold in each replicate. The intervals describe sensitivity to the benchmark composition.
+
+To isolate simulation error, average each paired statistic over all classifiers and encoders sharing a support draw. For group $g$, let $s_g^2$ be the variance of those averages over the 64 draws. The Monte Carlo standard error is $\sqrt{\sum_g s_g^2/64}/G$, where $G=24$ for the primary comparison and $G=8$ for repeated paths. For dated archives each group is a period pair and shot count. The standard errors of the decrease in negative flips are 0.007~pp on CLEAR-10 and 0.034~pp on CCT, conditional on the fixed queries.
+
+\begin{table}[ht]
+\caption{Replication with a new support sample using an independent float64 implementation. Each column summarizes 9,216 setting--draw combinations. Both columns use the same query images.}
+\label{tab:repeat}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Metric & Primary & New draws\\
+\midrule
+\inputrows second-sample.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Numerical and sampling checks}
+The primary runs use float32 on an RTX 4090. We repeat all primary fits with the same supports on a CPU. Differences in the aggregate old, refit and interpolated accuracies and the matched rate at 25\% are each below 0.00002~pp. A separate NumPy check refits ten sampled classifiers in float64, explicitly forms all 256 pairings per image, and checks 70 scalar results. The largest difference is below 0.002~pp.
+
+Table~\ref{tab:repeat} uses 64 new draws per setting. An independent program constructs supports, fits heads, ranks edits and evaluates the bound in NumPy float64. The maximizing threshold on the primary sample, $7/16$, also gives the optimum on the new sample. The same 140 settings have $B>0$. Both samples use the same test images.
+
+Run \texttt{bash study/reproduce.sh summary} to regenerate tables and plots offline. Use \texttt{full} to recompute all fits.
+
+
+\clearpage
+\section{Uniformly Sampled Histories}
+\subsection{What does a finite panel tell us?}
+The main calculation is exact for the sampled histories. Here we draw a new enlarged set and allow \emph{every} half of each class to be the earlier support, with equal probability. The test images and the 144 settings stay fixed. Let $a_F$ denote expected refit accuracy and $\nu$ the expected negative flip rate at $\lambda=0.25$. For any history-blind update with expected rate at most $\nu$ and expected accuracy $a$, the pointwise inequality in Proposition~1 gives
+\begin{equation}
+ a-a_F \geq \frac{\E\min(p,t)-\nu}{t}-a_F
+ \quad (0<t\leq1).
+ \label{eq:point}
+\end{equation}
+Here $p$ is conditional on the enlarged set, image and setting. This inequality holds at any fixed threshold, including one chosen on a separate sample.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{threshold.pdf}
+\caption{Selecting a threshold on the primary sample. Each point uses one term of the maximum in Eq.~(7) of the paper, minus refit accuracy. The six omitted thresholds give values below $-3$~pp. We keep $t=7/16$ fixed in the new experiment.}
+\label{fig:choice}
+\end{figure}
+
+Let $\hat p$ be the fraction of correct predictions in a new 16-history panel. Each half of a random partition is marginally uniform, so $\E[\hat p\mid U]=p$ for each image. The two halves may be dependent. By concavity,
+\begin{equation}
+ \E[\min(\hat p,t)\mid U]\leq\min(p,t).
+\end{equation}
+The sample average of the matched negative flips is unbiased for $\nu$. Substituting both panel quantities in the right-hand side of~\eqref{eq:point} thus gives a conservative estimate \emph{in expectation}. Maximizing over thresholds on that same sample could undo the inequality.
+
+\subsection{An independent support sample}
+We fixed $t=7/16$ using the primary sample (Fig.~\ref{fig:choice}). We then drew 256 new enlarged sets for each dataset and shot count using a separate random stream. For draw $r$ define
+\begin{equation}
+ D_r=\frac{\hat C_r(t)-\hat N_r}{t}-\hat a_{F,r}.
+\end{equation}
+Each quantity averages over all test images and the six encoder--classifier pairs sharing a draw. The $m=6{,}144$ independent units can have different means. Writing $\mu=m^{-1}\sum_r\E D_r$, we have $\mu\leq a-a_F$.
+
+\begin{table}[t]
+\caption{New draws at one fixed threshold. $F$ is refit accuracy, $N$ is the matched rate, and $R_t=(\hat C(t)-N)/t$ is a single term in the accuracy bound. Gap is $R_t-F$ in pp. Only the aggregate has a confidence limit.}
+\label{tab:newdraws}
+\tabstart
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Dataset & $F$ & $N$ & $R_t$ & Gap\\
+\midrule
+\inputrows fixed-by-dataset.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{A one-sided confidence limit}
+We give a fixed-sample product argument, related to \href{https://doi.org/10.1093/jrsssb/qkad009}{Waudby-Smith and Ramdas (JRSS B, 2024)}. Use fractions on $[0,1]$ before converting to percentages. A negative flip requires a correct old prediction. Thus $\hat N_r$ cannot exceed the mean old accuracy. Together with $\min(\hat p_i,t)\geq t\hat p_i$, this gives $-1/t\leq D_r\leq1$. With the fixed multiplier $\gamma=0.3$, all factors $1+\gamma D_r$ are positive. Independence and the arithmetic--geometric mean inequality give
+\begin{align}
+ W &= \prod_{r=1}^{m}(1+\gamma D_r),\\
+ \E W &= \prod_{r=1}^{m}(1+\gamma \E D_r)
+            \leq (1+\gamma\mu)^m.
+\end{align}
+By Markov's inequality, $W\geq20(1+\gamma\mu)^m$ has probability at most 0.05. A one-sided 95\% lower confidence limit for the required accuracy gain is therefore
+\begin{equation}
+ \frac{(W/20)^{1/m}-1}{\gamma}.
+\end{equation}
+The calculation needs no normal approximation or independence between the 16 histories within a draw.
+
+Table~\ref{tab:newdraws} gives a mean difference of 1.09~pp. The lower limit is 0.92~pp. It applies to expected rates under uniform split sampling, conditional on the eight fixed archives. A new test population or a selection rule favoring particular images would change the target.
+
+The script \texttt{fixed\_threshold.py} reads the retained image counts, refit successes, capped predecessor successes and matched regressions for every fit. It recomputes the limit from the integer counts in \texttt{fixed-threshold.csv.gz} using logarithms to evaluate the product.
+
+\section*{Acknowledgments}
+OpenAI Codex (GPT-6) generated the design, text, derivations, code, plot and tables throughout this supplement. Measurements use the public inputs identified above.
+\end{document}
+

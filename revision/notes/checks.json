@@ -1,0 +1,49 @@
+{
+  "abstract_words": 145,
+  "ICME2027-Review.pdf": {
+    "pages": 6,
+    "embedded_fonts": 27,
+    "paper": "US Letter",
+    "line_numbers": 482,
+    "anonymous": true,
+    "title": "The Cost of Discarding Model History in Few-Shot Image Classification"
+  },
+  "ICME2027-Reading.pdf": {
+    "pages": 6,
+    "embedded_fonts": 26,
+    "paper": "US Letter",
+    "line_numbers": 0,
+    "anonymous": true,
+    "title": "The Cost of Discarding Model History in Few-Shot Image Classification"
+  },
+  "reading_copy_same_words_per_page": true,
+  "ICME2027-Appendix.pdf": {
+    "pages": 5,
+    "embedded_fonts": 21,
+    "paper": "US Letter",
+    "line_numbers": 279,
+    "anonymous": true,
+    "title": "Supplement to The Cost of Discarding Model History in Few-Shot Image Classification"
+  },
+  "ICME2027-Overleaf.zip": {
+    "entries": 30,
+    "bytes": 510943,
+    "integrity": true,
+    "local_identifiers_absent": true
+  },
+  "ICME2027-Supplement.zip": {
+    "entries": 63,
+    "bytes": 13602002,
+    "integrity": true,
+    "local_identifiers_absent": true
+  },
+  "clean_latex_builds_match": true,
+  "unit_tests_passed": 12,
+  "offline_regeneration": {
+    "tables": 18,
+    "vector_figures": 5,
+    "byte_match": true,
+    "lp_weights": 5
+  },
+  "summary_and_linear_program_outputs_match": true
+}

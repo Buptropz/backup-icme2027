@@ -1,0 +1,12 @@
+,estimate
+full_acc,77.536068637
+full_negative,3.340522889
+mix_acc,77.261078991
+mix_negative,2.308629082
+rank_acc,77.402462530
+rank_negative,2.281107561
+I,1.123614373
+B,0.652566678
+required,78.628325154
+required_fixed,78.628325154
+n_positive,140.000000000
